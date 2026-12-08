@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theory Paper 1 Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear
+   IDEA a printed circuit board: topics are chips on the board, lit by confidence
+   PICTURE the progress board of 16 topic chips grouped by spec section, traces between them
+   COLOUR solder-mask green ground band, copper accent, white reading area; LED red/amber/green for ratings
+   TYPE Archivo 800 display + Inter text
+   LAYOUT board band across the top; topic study area below in one wide column with quiz beside points on laptops, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1512);--ink:light-dark(#13201b,#e6efe9);--mute:light-dark(#4d5f57,#a5b8ae);--pcb:light-dark(#0f4a35,#0a2c20);--pcb2:light-dark(#145c42,#0f3a2a);--cu:#d98a3d;--panel:light-dark(#f2f6f3,#13211b);--line:light-dark(#d5e0d9,#25392f);--red:#e5484d;--amb:#f0a92b;--grn:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto;max-width:100%}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.board{background:var(--pcb);color:#eaf5ef;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:18px 18px}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.top p{margin:6px 0 0;color:#bcd6c8;max-width:60ch}
+.meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.score{font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif;white-space:nowrap}
+.score small{font:500 15px Inter,sans-serif;color:#bcd6c8;margin-left:6px}
+.btn{border:0;border-radius:10px;padding:12px 18px;min-height:44px;background:var(--cu);color:#1a0f05;font-weight:700}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.secs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sec{border:2px solid rgba(217,138,61,.55);border-radius:14px;padding:12px;background:var(--pcb2);position:relative}
+.sec h2{font-size:14px;font-weight:700;color:#f3c99b;margin-bottom:10px;line-height:1.25}
+.chips{display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;min-height:44px;background:#0b241b;color:#eaf5ef;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);font-size:14px;line-height:1.25}
+.chip:hover{background:#103124}
+.chip[aria-current=true]{box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),0 0 0 2px var(--cu)}
+.led{flex:none;width:12px;height:12px;border-radius:50%;background:#33473e;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.led.r{background:var(--red);box-shadow:0 0 8px var(--red)}.led.a{background:var(--amb);box-shadow:0 0 8px var(--amb)}.led.g{background:var(--grn);box-shadow:0 0 8px var(--grn)}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:#bcd6c8}
+.key span{display:inline-flex;align-items:center;gap:6px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:6px}
+.topic h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:18px}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pts li{position:relative;padding-left:26px}
+.pts li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--cu)}
+h3{font-size:20px;font-weight:700;margin:28px 0 12px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.term{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px;text-align:left;color:var(--ink);min-height:92px}
+.term b{display:block;font-family:Archivo,sans-serif;font-size:17px}
+.term span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.term[aria-pressed=false] span{color:transparent;text-shadow:0 0 8px var(--mute)}
+.side{display:grid;gap:16px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}
+.card h3{margin-top:0}
+.q{margin-bottom:18px}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--cu)}
+.opt.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 16%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.opt:disabled{cursor:default}
+.why{font-size:15px;color:var(--mute);margin:6px 0 0}
+.rate{display:flex;gap:8px;flex-wrap:wrap}
+.rate button{flex:1 1 7em;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:8px}
+.rate button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px}
+.test{grid-column:1/-1;max-width:780px}
+.res{font:800 clamp(36px,6vw,64px)/1 Archivo,sans-serif;margin:8px 0}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.picks label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;background:var(--panel)}
+.picks input{width:18px;height:18px;accent-color:var(--cu)}
+.small{font-size:14px;color:var(--mute)}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--panel)}
+.ex p{margin:0 0 10px}
+.mk{white-space:nowrap;color:var(--mute);font-size:14px}
+pre{background:light-dark(#0f2a20,#07130e);color:#e6f2ea;border-radius:10px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px;white-space:pre}
+textarea,.test input[type=text]{width:100%;font:16px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.test input[type=text]{min-height:44px;max-width:24em;display:block}
+.field{display:block;font-weight:600;margin:14px 0 6px}
+.btn.sm{padding:8px 14px;color:var(--ink)}
+.ms{margin-top:12px;display:grid;gap:8px}
+[hidden],.ms[hidden]{display:none!important}
+.ms label{display:flex;gap:10px;align-items:flex-start}
+.ms input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--grn)}
+.got{font-weight:700;margin:4px 0 0}
+#sum{white-space:pre-wrap}
+.help{border-color:var(--cu)}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:44px}
+.links a:hover{border-color:var(--cu)}
+.links b{display:block}
+.links span{display:block;font-size:14px;color:var(--mute)}
+.site{background:#0a2c20;color:#fff;padding:0 max(5vw,16px);position:sticky;top:0;z-index:5}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:60px}
+.brand{font:800 clamp(18px,2.4vw,22px)/1.1 Archivo,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.tabs{display:flex;gap:6px}
+.tabs a{color:#cfe3d8;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tabs a[aria-current=page]{background:var(--cu);color:#1a0f05}
+.chead{background:var(--pcb);color:#eaf5ef}
+.chead h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.chead p{margin:6px 0 0;color:#bcd6c8;max-width:64ch}
+.cnav{display:grid;gap:18px;align-content:start;font-size:15px}
+.cnav b{display:block;font-family:Archivo,sans-serif;margin-bottom:6px}
+.cnav a,.cnav span{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}
+.cnav a:hover{background:var(--panel)}
+.cnav a[aria-current=true]{background:var(--pcb);color:#fff}
+.cnav span{color:var(--mute)}.cnav i{font-size:13px}
+main .wrap:has(.notes){grid-template-columns:minmax(0,15em) minmax(0,1fr)}
+.notes{max-width:820px}
+.notes h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:14px}
+.notes h4{font:700 20px/1.2 Archivo,sans-serif;margin:28px 0 10px}
+.notes p,.notes li{max-width:70ch}
+.notes ul,.notes ol{padding-left:22px;display:grid;gap:8px}
+.eg{border-left:4px solid var(--cu);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0}
+.nt{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+.nt th,.nt td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.nt th{background:var(--panel);font-weight:600}
+.nt td:first-child{font-weight:600}
+.nb{align-self:center;color:var(--ink)}
+.an{border:2px solid var(--pcb);border-radius:16px;padding:16px;margin:14px 0 18px;background:var(--panel)}
+.fde{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.cpu,.ram{border-radius:12px;padding:12px;background:var(--bg);border:1px solid var(--line)}
+.lab{display:block;font-family:Archivo,sans-serif;margin-bottom:8px}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reg,.cell{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);transition:background .3s,border-color .3s}
+.reg span,.cell span{font-weight:600;font-size:14px}
+.reg output,.cell output{font:600 15px ui-monospace,Menlo,monospace;white-space:nowrap}
+.reg.unit{grid-column:span 1;justify-content:center}
+.hi{border-color:var(--cu)!important;background:color-mix(in srgb,var(--cu) 22%,var(--bg))!important}
+.buses{display:grid;gap:8px;align-content:center}
+.buses div{border-radius:8px;padding:8px;text-align:center;font-size:13px;font-weight:600;border:2px dashed var(--line);color:var(--mute)}
+.buses div.on{border:2px solid var(--cu);color:var(--ink);background:color-mix(in srgb,var(--cu) 16%,var(--bg))}
+.ram{display:grid;gap:6px}
+.step{min-height:3.2em;margin:12px 0 8px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px}
+.ctl [data-a=play]{background:var(--pcb);color:#fff;border-color:var(--pcb);min-width:6em}
+.cnt{color:var(--mute);font-size:14px;margin-left:auto}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.pg{border-collapse:collapse;font-size:14px;min-width:560px}
+.pg th,.pg td{border:1px solid var(--line);padding:6px 8px;text-align:center;min-width:4.6em}
+.pg td:first-child{text-align:left;white-space:nowrap}
+.pg .s0{background:color-mix(in srgb,#0a5cff 22%,var(--bg))}.pg .s1{background:color-mix(in srgb,var(--amb) 30%,var(--bg))}.pg .s2{background:color-mix(in srgb,var(--grn) 28%,var(--bg))}
+.pg .fl{text-decoration:line-through;opacity:.55;background:color-mix(in srgb,var(--red) 20%,var(--bg))}
+.gp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.px{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:8px 0;max-width:260px}
+.px i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.px i.on{background:var(--cu)}
+.gantt{display:grid;gap:4px;min-width:520px}
+.grow{display:grid;grid-template-columns:3em repeat(11,minmax(0,1fr));gap:3px;align-items:center}
+.grow i{height:26px;border-radius:4px;background:var(--line);transition:background .3s}
+.grow.ax i{background:none;height:auto;font-style:normal;font-size:12px;text-align:center;color:var(--mute)}
+.sh{font:700 17px Archivo,sans-serif;margin:0 0 10px}
+.cbox{min-height:180px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tk{font:600 15px ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:8px;border:2px solid}
+.tk.id{border-color:#0a5cff}.tk.op{border-color:var(--cu)}.tk.nm{border-color:var(--grn)}
+.lmc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lmc .regs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.src span.cur{background:var(--cu);color:#1a0f05;border-radius:3px}
+.lmc input{width:100%;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);color:var(--ink)}
+.outp{font:600 18px ui-monospace,Menlo,monospace}
+.mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:6px}
+h5{margin:0}
+.an input[type=text]{width:100%;font:16px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);color:var(--ink)}
+.runs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.run{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+.sq{font:13px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--mute);word-break:break-all}
+.run b{color:var(--cu)}
+.route{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:6px 0 14px}
+.who{font-weight:700;padding:10px 14px;border-radius:10px;background:var(--pcb);color:#fff}
+.wire{position:relative;height:6px;background:var(--line);border-radius:3px}
+.tok{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:700;background:var(--cu);color:#1a0f05;padding:6px 10px;border-radius:8px;white-space:nowrap;transition:left .6s}
+.net{position:relative;height:240px;margin:6px 0 10px;color:var(--ink)}
+.net svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);background:var(--pcb);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.pk{position:absolute;transform:translate(-50%,-150%);background:var(--cu);color:#1a0f05;font-weight:800;font-size:13px;border-radius:6px;padding:2px 7px;transition:left .6s,top .6s}
+.pk.in{position:static;transform:none;display:inline-block;margin:0 6px 6px 0;font-family:ui-monospace,Menlo,monospace}
+.recv{min-height:2em}
+.ext{margin-top:36px;border:2px solid var(--cu);border-radius:16px;padding:6px 20px 16px;background:color-mix(in srgb,var(--cu) 7%,var(--bg))}
+.ext h4{margin-top:16px}
+.ext h5{font:700 17px Archivo,sans-serif;margin:18px 0 6px}
+.rsaf{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.rsaf label{display:flex;align-items:center;gap:8px;font-weight:700}
+.rsaf select,.rsaf input{font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);max-width:7em}
+.rsao{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px}
+.kv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.kv span{display:block;font-size:14px;color:var(--mute)}.kv b{font:700 17px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.kv small{display:block;font-size:13px;color:var(--mute)}
+.kv.hi2{border-color:var(--cu)}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.bit{border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:6px 0;min-height:60px;display:grid;gap:2px}
+.bit small{font-size:12px;color:var(--mute)}.bit b{font:800 22px ui-monospace,Menlo,monospace}
+.bit.on{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 20%,var(--bg))}
+.bres{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px 24px;margin-bottom:12px}
+.bres small{display:block;color:var(--mute);font-size:13px}.bres b{font:800 28px Archivo,sans-serif}.bres span{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stk,.que{display:grid;gap:4px;margin-bottom:10px}
+.que{grid-template-columns:repeat(6,minmax(0,1fr))}
+.slot{position:relative;min-height:40px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.slot.on{border:1px solid var(--pcb);background:color-mix(in srgb,var(--grn) 20%,var(--bg))}
+.slot em{position:absolute;font-size:12px;font-style:normal;color:var(--cu);font-weight:700}
+.stk .slot em{right:8px}.que .slot em{bottom:-18px}.que{margin-bottom:24px}
+.tree{position:relative;min-height:200px;color:var(--ink)}.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.an input[type=number]{font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);color:var(--ink)}
+.gsim{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:6px 0 12px}
+.ins{display:grid;gap:8px}
+.sw{border:2px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;background:var(--bg);color:var(--ink);font-weight:700}
+.sw.on{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 22%,var(--bg))}
+.gbox{border:2px solid var(--pcb);border-radius:14px;padding:18px;text-align:center;font:800 20px Archivo,sans-serif;background:var(--bg)}
+.outs{display:grid;gap:8px}
+.lamp{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.lamp i{width:18px;height:18px;border-radius:50%;background:#33473e}
+.lamp.on i{background:var(--amb);box-shadow:0 0 12px var(--amb)}
+.tt tr.cur td{background:color-mix(in srgb,var(--cu) 20%,var(--bg))}
+.tt td,.tt th{text-align:center!important}
+@media(max-width:600px){.sq2{grid-template-columns:minmax(0,1fr)}.gsim{grid-template-columns:minmax(0,1fr)}.bres{grid-template-columns:auto auto}.bres div:last-child{grid-column:1/-1}}
+@media(max-width:700px){.lmc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){main .wrap:has(.notes){grid-template-columns:minmax(0,1fr)}.cnav{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
+@media(max-width:700px){.fde{grid-template-columns:minmax(0,1fr)}.buses{grid-template-columns:repeat(3,minmax(0,1fr))}.ram{grid-template-columns:repeat(4,minmax(0,1fr))}.ram .lab{grid-column:1/-1}}
+@media(max-width:1000px){.secs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.secs{grid-template-columns:minmax(0,1fr)}.sec .chips{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
+@media(prefers-reduced-motion:no-preference){.led{transition:background .3s,box-shadow .3s}}
+</style></head><body>
+<nav class="site"><div class="wrap"><a class="brand" href="#content">Theory Paper 1 Content</a><div class="tabs"><a href="#content" data-tab="content">Content</a><a href="#revision" data-tab="revision">Revision</a></div></div></nav>
+<header class="band board" id="rev"><div class="wrap">
+<div class="top"><div><h1>H446 Paper 1 revision</h1><p>Every Component 01 topic: key points, key terms, a quiz, exam-style questions with mark schemes, and a light for how confident you feel. Pick a chip to start, and send your teacher your results from My results.</p></div>
+<div class="meter"><div class="score" id="score">0/16<small>confident</small></div><button class="btn" id="testBtn">Mixed test</button><button class="btn ghost" id="resBtn">My results</button></div></div>
+<div class="secs" id="secs"></div>
+<div class="key"><span><i class="led"></i>Not rated</span><span><i class="led r"></i>Not yet</span><span><i class="led a"></i>Getting there</span><span><i class="led g"></i>Confident</span></div>
+</div></header>
+<header class="band chead" id="conhead" hidden><div class="wrap"><h1>Theory Paper 1 content</h1><p>Notes for every OCR H446 Component 01 topic, with animations to play or step through. When you have learnt a topic, press Practise this topic to test yourself in the Revision section.</p></div></header>
+<main class="band"><div class="wrap" id="view"></div></main>
+<footer class="band small" style="padding-top:0"><div class="wrap"><b>Last updated: 8 December 2026.</b> Covers OCR A Level Computer Science H446 Component 01, sections 1.1 to 1.5. Your ratings are saved in this browser only. Written for revision; check your notes and the specification for full detail.</div></footer>
+<script>
+/* CLASS RESOURCES: paste a Teams/SharePoint link between the quotes for any topic.
+   Leave it empty ("") to hide it. Example: "1-1-1":"https://yourschool.sharepoint.com/...", */
+const CLASS={
+"1-1-1":"","1-1-2":"","1-1-3":"",
+"1-2-1":"","1-2-2":"","1-2-3":"","1-2-4":"",
+"1-3-1":"","1-3-2":"","1-3-3":"","1-3-4":"",
+"1-4-1":"","1-4-2":"","1-4-3":"",
+"1-5-1":"","1-5-2":""
+};
+const PMT="https://www.physicsandmathstutor.com/computer-science-revision/a-level-ocr/";
+const PMTSEC={"1.1":"characteristics-of-contemporary-processors","1.2":"software-and-software-development","1.3":"exchanging-data","1.4":"data-types-structures-algorithms","1.5":"legal-moral-cultural-ethical-issues"};
+const T=[
+{id:"1-1-1",sec:"1.1",name:"Structure and function of the processor",
+pts:["The ALU does arithmetic and logical operations; the Control Unit decodes instructions and sends control signals to coordinate every other part.",
+"Registers: PC holds the address of the next instruction; MAR holds the address being read or written; MDR holds the data or instruction just fetched or about to be written; CIR holds the instruction being decoded and executed; ACC holds results from the ALU.",
+"Three buses form the system bus: the address bus (one way, CPU to memory), the data bus (two way) and the control bus (two way, carries signals such as read, write, clock and interrupt).",
+"Fetch: PC → MAR; PC incremented; instruction at that address copied to MDR; MDR → CIR. Decode: CU splits the instruction into opcode and operand. Execute: the instruction is carried out.",
+"Performance depends on clock speed (cycles per second), number of cores (more instructions at once, if the software can be split up) and cache size (faster than RAM, holds frequently used data).",
+"Pipelining overlaps fetch, decode and execute of different instructions. A branch can flush the pipeline, wasting the work already done.",
+"Von Neumann: one memory and one bus for data and instructions. Harvard: separate memories and buses, so data and instructions can be fetched at the same time (common in embedded systems and DSPs).",
+"Contemporary CPUs mix both: Von Neumann main memory, but separate instruction and data caches (a modified Harvard design)."],
+terms:[["Opcode","The part of an instruction that says which operation to perform"],["Operand","The data, or address of the data, the instruction works on"],["Cache","Small, very fast memory on or near the CPU holding frequently used data and instructions"],["Clock speed","Number of fetch-decode-execute cycles the CPU can start per second, measured in Hz"]],
+q:[["Which register holds the address of the next instruction to be fetched?",["MAR","PC","CIR","MDR"],1,"The Program Counter points to the next instruction; its value is copied into the MAR at the start of fetch."],
+["Which bus is one-way only?",["Data bus","Control bus","Address bus","All of them"],2,"Addresses only travel from the CPU to memory."],
+["Why can doubling the cores fail to double performance?",["Cores share one clock","Some tasks cannot be split into parallel parts","Cache gets smaller","The PC can only hold one address"],1,"Software must be written to run in parallel; sequential parts still run on one core."],
+["What is the main advantage of Harvard architecture?",["Cheaper memory","Instructions and data can be fetched at the same time","Self-modifying code is easier","Only one bus is needed"],1,"Separate buses and memories allow simultaneous access."]]},
+{id:"1-1-2",sec:"1.1",name:"Types of processor",
+pts:["CISC (complex instruction set): many complex instructions, each may take several clock cycles; shorter programs, more work for the hardware. Typical in desktop x86 CPUs.",
+"RISC (reduced instruction set): small set of simple instructions, mostly one cycle each; easier to pipeline, lower power, longer programs, more work for the compiler. Typical in ARM chips in phones.",
+"A GPU has hundreds or thousands of simple cores that run the same instruction on many pieces of data at once (SIMD).",
+"GPUs are used beyond graphics for machine learning, scientific modelling, cryptocurrency mining and video processing.",
+"Multicore processors have several independent cores on one chip; parallel systems may also use several processors.",
+"Parallel processing only helps when a task can be broken into independent parts; overheads come from splitting tasks and combining results."],
+terms:[["SIMD","Single Instruction, Multiple Data: one instruction applied to many data items at once"],["Co-processor","An extra processor that takes on specific tasks from the CPU, such as a GPU"],["Pipelining","Starting the next instruction before the current one has finished"]],
+q:[["Which is a feature of RISC?",["Instructions take many cycles","Simple instructions, mostly one cycle each","Fewer registers","Shorter programs"],1,"RISC keeps instructions simple and fast, which suits pipelining."],
+["Why are GPUs good at training neural networks?",["Higher clock speed than CPUs","They run the same operation on many data items in parallel","They have larger cache","They use CISC"],1,"Matrix maths repeats the same operation over lots of data: ideal for SIMD."],
+["Which type of processor is most common in mobile phones?",["CISC","RISC","GPU only","Harvard only"],1,"ARM RISC processors use less power and produce less heat."]]},
+{id:"1-1-3",sec:"1.1",name:"Input, output and storage",
+pts:["Choose devices by fitness for a scenario: think about cost, speed, capacity, portability, durability and the environment.",
+"Magnetic storage (hard disk, tape): cheap per GB and high capacity, but has moving parts so is slower and fragile. Tape suits backup and archives (sequential access).",
+"Flash storage (SSD, USB, SD card): no moving parts, fast, robust, low power, but dearer per GB and has a limited number of write cycles.",
+"Optical storage (CD, DVD, Blu-ray): cheap, portable, read by a laser, low capacity and slow; good for distributing software or media.",
+"RAM is volatile, read-write and holds the programs and data in use. ROM is non-volatile, read-only and holds the boot program (BIOS/firmware).",
+"Virtual storage is storage that appears as one place to the user but is spread over several devices or the cloud, such as network-attached storage or cloud drives."],
+terms:[["Volatile","Loses its contents when power is removed"],["Access time","Time taken to find and start reading data"],["Virtual storage","Storage presented as one logical drive but held across many physical devices"]],
+q:[["Which is best for a nightly backup of a large company’s data?",["Blu-ray","Magnetic tape","USB stick","RAM"],1,"Tape is cheap, high capacity and suits sequential backups."],
+["Why is ROM used to store the BIOS?",["It is faster than RAM","It is non-volatile so the boot program survives power-off","It can be written to easily","It is cheaper than flash"],1,"The computer needs instructions to start before anything is loaded."],
+["A drawback of SSDs compared to HDDs is:",["Moving parts","Higher cost per GB","Slower access","More noise"],1,"Flash is faster and tougher but costs more per GB."]]},
+{id:"1-2-1",sec:"1.2",name:"Systems software",
+pts:["The OS manages memory, the processor (scheduling), peripherals (via drivers), files, security and the user interface.",
+"Paging splits memory into fixed-size physical blocks; segmentation splits it into variable-size logical blocks. Virtual memory uses part of secondary storage as extra RAM; heavy use causes disk thrashing.",
+"An interrupt is a signal asking for the CPU’s attention. At the end of each FDE cycle the CPU checks for interrupts; if one has higher priority, the current register contents are pushed onto a stack and the Interrupt Service Routine runs, then the state is restored.",
+"Scheduling algorithms: round robin (time slices in turn), first come first served, shortest job first, shortest remaining time, multi-level feedback queues. Know which can cause starvation.",
+"Types of OS: distributed, embedded, multi-tasking, multi-user, real-time.",
+"BIOS runs the POST and then the bootstrap loader, which loads the OS from storage into RAM.",
+"Device drivers translate OS instructions into commands a specific piece of hardware understands.",
+"Virtual machines: software that emulates a machine, used to run another OS, to test software safely, or to run intermediate code such as Java bytecode."],
+terms:[["ISR","Interrupt Service Routine: the code that handles a particular interrupt"],["Thrashing","The computer slows because pages are swapped between RAM and disk constantly"],["Starvation","A process never gets processor time because others are always chosen first"],["POST","Power On Self Test, run by the BIOS at start-up"]],
+q:[["Which scheduling algorithm gives each process a fixed time slice in turn?",["Shortest job first","Round robin","First come first served","Multi-level feedback queues"],1,"Round robin cycles through processes with equal time slices."],
+["What happens to the contents of the registers when an interrupt is serviced?",["They are erased","They are pushed onto a stack","They are written to ROM","They are sent to the printer"],1,"Saving state on a stack lets the original task resume after the ISR."],
+["Which memory technique uses fixed-size blocks?",["Segmentation","Paging","Caching","Spooling"],1,"Pages are equal-sized; segments vary."],
+["Which can cause starvation?",["Round robin","Shortest job first","Both","Neither"],1,"Long jobs may wait forever if short jobs keep arriving."]]},
+{id:"1-2-2",sec:"1.2",name:"Applications generation",
+pts:["Utilities are small programs that maintain the computer: compression, defragmentation, backup, antivirus, file managers.",
+"Open source: source code is available to view, modify and share. Closed source: only compiled code is supplied, under licence. Compare cost, support, security and customisation.",
+"A compiler translates the whole program into machine code once, giving a fast executable and hiding the source, but errors are reported only after compiling and the result is platform-specific.",
+"An interpreter translates and runs one line at a time: easier to debug and portable, but slower, and the user needs the interpreter and the source code.",
+"An assembler translates assembly language into machine code, roughly one-to-one.",
+"Stages of compilation: lexical analysis (remove whitespace and comments, make tokens, build the symbol table), syntax analysis (check grammar, build an abstract syntax tree), code generation (produce object code), optimisation (make it faster or smaller).",
+"Libraries hold pre-written, tested code. A linker joins compiled modules and libraries into one executable (static or dynamic linking). A loader copies the program into memory to run."],
+terms:[["Token","A meaningful unit of source code, such as a keyword, identifier or operator"],["Symbol table","Record of every identifier, its type and scope, built during lexical analysis"],["Object code","Machine code produced by the compiler before linking"],["Dynamic linking","Library code is loaded at run time rather than copied into the executable"]],
+q:[["In which compilation stage are comments removed?",["Syntax analysis","Lexical analysis","Code generation","Optimisation"],1,"Lexical analysis strips whitespace and comments and produces tokens."],
+["Why might a company release closed-source software?",["To let anyone modify it","To protect its intellectual property and charge for licences","It is always more secure","It runs faster"],1,"Hiding the source protects the code and its value."],
+["Which tool combines compiled modules and libraries into one file?",["Loader","Linker","Interpreter","Assembler"],1,"The linker resolves references between modules."]]},
+{id:"1-2-3",sec:"1.2",name:"Software development methodologies",
+pts:["Waterfall: stages in strict order (requirements, design, implementation, testing, maintenance). Clear and well documented, but inflexible and the user sees little until the end. Suits stable requirements.",
+"Agile: work in short iterations, delivering working parts often, with regular user feedback. Copes with changing requirements; less documentation.",
+"Extreme Programming (XP): an agile method with pair programming, test-driven development, short releases and a customer in the team. High code quality, needs a committed customer.",
+"Spiral model: repeated loops of planning, risk analysis, engineering and evaluation. Suits large, high-risk projects; needs risk-analysis expertise and is expensive.",
+"Rapid Application Development (RAD): build prototypes quickly, refine them with user feedback until they become the final system. Fast, but can scale poorly and code quality may suffer.",
+"Exam tip: always justify a methodology against the scenario (size, risk, how clear the requirements are, how available the client is)."],
+terms:[["Prototype","An early working model used to get user feedback"],["Iteration","One cycle of planning, building and reviewing"],["Pair programming","Two programmers at one computer, one writing and one reviewing"]],
+q:[["Which methodology puts risk analysis at the heart of every loop?",["Waterfall","Spiral","XP","RAD"],1,"The spiral model is driven by identifying and reducing risk."],
+["A client cannot describe exactly what they want and is happy to give regular feedback. Best choice?",["Waterfall","Agile or RAD","Spiral only","None"],1,"Iterative methods let requirements emerge through feedback."],
+["Which is a feature of XP?",["One long release","Pair programming","No testing until the end","Heavy documentation"],1,"XP uses pair programming and test-driven development."]]},
+{id:"1-2-4",sec:"1.2",name:"Programming languages and assembly",
+pts:["Paradigms: procedural (sequence of instructions and subroutines), object-oriented, declarative (functional and logic), and low-level assembly.",
+"Little Man Computer (LMC) instructions: ADD, SUB, STA, LDA, BRA (always), BRZ (if zero), BRP (if zero or positive), INP, OUT, HLT, DAT.",
+"Addressing modes: immediate (operand is the value itself), direct (operand is the address of the value), indirect (operand is the address of a location holding the address), indexed (address = operand + index register).",
+"OOP: a class is a template; an object is an instance. Attributes hold data, methods define behaviour.",
+"Encapsulation: attributes are private and accessed through public methods (getters and setters).",
+"Inheritance: a subclass takes the attributes and methods of a superclass and can add its own.",
+"Polymorphism: the same method name behaves differently depending on the object, often by overriding a superclass method."],
+terms:[["Instantiation","Creating an object from a class using its constructor"],["Indexed addressing","Effective address is the operand plus the contents of the index register; useful for arrays"],["Override","A subclass redefines a method it inherited"]],
+q:[["LDA #5 uses which addressing mode?",["Direct","Immediate","Indirect","Indexed"],1,"The # shows the operand is the value itself."],
+["Which addressing mode is most useful for stepping through an array?",["Immediate","Direct","Indexed","Indirect"],2,"Adding an index register to a base address moves through consecutive locations."],
+["Hiding attributes and using get/set methods is called:",["Inheritance","Polymorphism","Encapsulation","Instantiation"],2,"Encapsulation protects an object’s data."],
+["Which LMC instruction branches only when the accumulator is zero?",["BRA","BRP","BRZ","HLT"],2,"BRZ = branch if zero."]]},
+{id:"1-3-1",sec:"1.3",name:"Compression, encryption and hashing",
+pts:["Lossy compression removes data permanently (JPEG, MP3): much smaller files, some quality lost. Lossless keeps all data so the original can be rebuilt exactly (PNG, ZIP).",
+"Run length encoding stores a value and how many times it repeats; good for data with long runs, such as simple images.",
+"Dictionary coding replaces repeated patterns with references to entries in a dictionary, which must be sent with the file.",
+"Symmetric encryption uses the same key to encrypt and decrypt; fast, but the key must be shared securely.",
+"Asymmetric encryption uses a public key to encrypt and a private key to decrypt. Signing with a private key and checking with the public key proves who sent a message.",
+"Hashing turns data into a fixed-size value one way only. Used to store passwords and check integrity; also used to find data quickly in hash tables."],
+terms:[["Key exchange problem","Getting a symmetric key to the other person without it being intercepted"],["Digital signature","A hash of a message encrypted with the sender’s private key"],["Collision","Two different inputs give the same hash"]],
+q:[["Which compression would you use for a program’s source code?",["Lossy","Lossless","Either","Neither"],1,"Losing any characters would break the program."],
+["In asymmetric encryption, which key decrypts a message sent to you?",["Sender’s public key","Your public key","Your private key","Sender’s private key"],2,"Messages are encrypted with your public key and only your private key can decrypt them."],
+["Why are passwords stored as hashes?",["Hashes are shorter","Hashes cannot practically be reversed, so a stolen database does not reveal passwords","Hashing is encryption","It saves processing"],1,"Login hashes the typed password and compares hashes."]]},
+{id:"1-3-2",sec:"1.3",name:"Databases",
+pts:["A flat file database is one table; relational databases use several linked tables, reducing data redundancy and inconsistency.",
+"Primary key: uniquely identifies a record. Foreign key: a primary key from another table used to link them. Secondary key: indexed field used for searching.",
+"Entity relationship diagrams show one-to-one, one-to-many and many-to-many relationships. Many-to-many must be broken with a link table.",
+"1NF: no repeating groups, atomic data. 2NF: 1NF and no partial dependencies (every field depends on the whole key). 3NF: 2NF and no transitive dependencies (non-key fields depend only on the key).",
+"SQL: SELECT ... FROM ... WHERE ... ORDER BY; JOIN; INSERT INTO; UPDATE ... SET; DELETE FROM; DROP TABLE.",
+"Referential integrity: a foreign key must always refer to an existing record.",
+"ACID: Atomicity (all or nothing), Consistency (rules kept), Isolation (transactions don’t interfere), Durability (saved changes survive failure).",
+"Record locking stops two users changing the same record at once; it can cause deadlock. Redundancy (copies on other servers) keeps data available after a failure."],
+terms:[["Composite key","A primary key made of two or more fields"],["Data redundancy","The same data stored more than once"],["Deadlock","Two transactions each wait for a record the other has locked"]],
+q:[["A table where a non-key field depends on another non-key field breaks which normal form?",["1NF","2NF","3NF","None"],2,"That is a transitive dependency."],
+["Which ACID property means a transaction completes fully or not at all?",["Atomicity","Consistency","Isolation","Durability"],0,"Atomic = indivisible."],
+["How do you resolve a many-to-many relationship?",["Merge the tables","Add a link table","Delete one table","Use a flat file"],1,"The link table turns it into two one-to-many relationships."],
+["Which SQL command removes a whole table?",["DELETE FROM","DROP TABLE","REMOVE","UPDATE"],1,"DELETE removes rows; DROP removes the table itself."]]},
+{id:"1-3-3",sec:"1.3",name:"Networks",
+pts:["Protocols are agreed rules for communication. Layering splits the job so each layer can be changed independently.",
+"TCP/IP stack: Application (HTTP, FTP, SMTP, POP3), Transport (TCP splits data into numbered packets and checks delivery), Network/Internet (IP adds addresses and routes), Link (physical transmission between nodes, MAC addresses).",
+"DNS converts a domain name into an IP address, asking a hierarchy of servers if the local one does not know.",
+"LAN covers a small area on the organisation’s own hardware; WAN covers a large area, often using leased lines.",
+"Packet switching: data split into packets that may take different routes and are reassembled. Circuit switching: a dedicated path for the whole connection, like an old phone call.",
+"Security: firewalls filter packets by rules and ports; proxies act as an intermediary hiding the client; encryption protects intercepted data.",
+"Hardware: NIC, switch (forwards by MAC address within a LAN), router (forwards between networks by IP), WAP, gateway (joins networks using different protocols).",
+"Client-server: central server provides services; easier to manage and secure, but a single point of failure. Peer-to-peer: every computer is equal; cheap and resilient, harder to manage."],
+terms:[["Packet","A small unit of data with a header (addresses, sequence number) and payload"],["Hop","One step between routers on a packet’s route"],["Port","Number identifying a service on a host, e.g. 443 for HTTPS"]],
+q:[["Which TCP/IP layer splits data into packets and checks they all arrive?",["Application","Transport","Network","Link"],1,"TCP at the transport layer handles sequencing and acknowledgements."],
+["What does DNS do?",["Encrypts traffic","Converts domain names to IP addresses","Assigns MAC addresses","Blocks ports"],1,"It is the Internet’s address book."],
+["Which device forwards packets between different networks?",["Switch","Router","NIC","WAP"],1,"Routers use IP addresses to route between networks."],
+["A disadvantage of circuit switching is:",["Packets arrive out of order","Bandwidth on the circuit is reserved even when unused","No set route","Needs reassembly"],1,"The dedicated path is held for the whole connection."]]},
+{id:"1-3-4",sec:"1.3",name:"Web technologies",
+pts:["HTML structures content (tags such as <h1>, <p>, <a>, <img>, <div>, <form>). CSS styles it, inline, internal or in an external stylesheet, using selectors, ids (#) and classes (.).",
+"JavaScript adds interactivity and runs in the browser; it can validate forms before data is sent.",
+"Search engines use crawlers (spiders) to follow links and build an index of words and where they appear.",
+"PageRank ranks a page by the number and quality of pages linking to it. Know the formula: PR(A) = (1 − d) + d × (PR(T1)/C(T1) + ... + PR(Tn)/C(Tn)), where d is the damping factor (usually 0.85) and C is the number of outbound links.",
+"Client-side processing: runs in the browser, reduces server load and gives instant feedback, but code is visible and can be bypassed.",
+"Server-side processing: runs on the server, secure and can access the database, but adds load to the server and needs a round trip. Always validate on the server too."],
+terms:[["Crawler","A program that follows links to find and index pages"],["Damping factor","The chance a user keeps clicking links rather than jumping to a random page"],["Selector","The part of a CSS rule that picks which elements to style"]],
+q:[["Why should validation also be done server-side?",["It is faster","Client-side code can be disabled or bypassed","Browsers can’t run JavaScript","It saves bandwidth"],1,"Never trust data from the client."],
+["In PageRank, d is usually set to:",["0.15","0.5","0.85","1"],2,"0.85 is the standard damping factor."],
+["Which CSS selector targets an element with id=\"menu\"?",[".menu","#menu","menu","*menu"],1,"# for ids, . for classes."]]},
+{id:"1-4-1",sec:"1.4",name:"Data types",
+pts:["Primitive types: integer, real/float, character, string, Boolean.",
+"Negative numbers: sign and magnitude (MSB is the sign) or two’s complement (MSB has a negative place value, e.g. −128 in 8 bits). Two’s complement lets the same adder do subtraction.",
+"To negate in two’s complement: flip all bits and add 1 (or copy up to and including the first 1 from the right, then flip the rest).",
+"Hexadecimal: each hex digit is 4 bits, so it is a compact, readable form of binary (colours, MAC addresses, memory addresses).",
+"Floating point = mantissa × 2^exponent, both in two’s complement. Normalised positive numbers start 0.1, negatives start 1.0; normalising gives maximum precision.",
+"More mantissa bits = more precision; more exponent bits = more range. Adding floats: equalise exponents first, add mantissas, then normalise.",
+"Bitwise operations: AND masks bits off (clears), OR sets bits on, XOR toggles bits; shifts multiply or divide by powers of 2.",
+"Character sets: ASCII uses 7 bits (128 characters, extended 8 bits); Unicode uses up to 32 bits to cover every language and emoji."],
+terms:[["Overflow","A result too large to be stored in the available bits"],["Underflow","A number too small (too close to zero) to be represented"],["Mask","A binary pattern used with AND, OR or XOR to pick out or change bits"]],
+q:[["What is −1 in 8-bit two’s complement?",["10000001","11111111","01111111","11111110"],1,"Flip 00000001 to 11111110 and add 1."],
+["A normalised positive floating-point mantissa begins:",["00","01","10","11"],1,"Positive normalised mantissas start 0.1."],
+["Which operation clears chosen bits?",["OR","XOR","AND","NOT"],2,"AND with 0 in those positions sets them to 0."],
+["What is 3C in hex as denary?",["60","48","36","312"],0,"3 × 16 + 12 = 60."]]},
+{id:"1-4-2",sec:"1.4",name:"Data structures",
+pts:["Arrays: fixed size, same data type, indexed, can be 1D, 2D or 3D. Records: fields of different types for one item. Tuples: ordered and immutable.",
+"Lists are dynamic and can hold mixed types. A linked list stores data with a pointer to the next node; insertion and deletion just change pointers.",
+"Stack: last in, first out. Push, pop, peek, isEmpty, isFull. Uses: undo, call stack, interrupts, backtracking.",
+"Queue: first in, first out. Enqueue, dequeue. A circular queue reuses space by wrapping the front and rear pointers.",
+"Graph: nodes connected by edges, can be directed or weighted; stored as an adjacency matrix (fast lookup, wasteful if sparse) or adjacency list (saves space).",
+"Tree: a connected graph with no cycles and a root. Binary search tree: left child smaller, right child larger.",
+"Traversals: pre-order (node, left, right), in-order (left, node, right; gives sorted order in a BST), post-order (left, right, node). Graphs: depth-first (uses a stack) and breadth-first (uses a queue).",
+"Hash table: a hash function maps a key to an index for near O(1) lookup; collisions handled by moving to the next free slot or chaining with a list."],
+terms:[["Static structure","Fixed size set when it is created, e.g. an array"],["Dynamic structure","Can grow and shrink at run time, e.g. a linked list"],["Overflow / underflow (stack)","Pushing to a full stack / popping from an empty one"]],
+q:[["Which traversal of a binary search tree outputs values in order?",["Pre-order","In-order","Post-order","Breadth-first"],1,"Left, node, right visits smaller values first."],
+["Which structure does breadth-first search use?",["Stack","Queue","Tree","Hash table"],1,"A queue visits nodes level by level."],
+["Undo in a word processor is best implemented with a:",["Queue","Stack","Graph","Tuple"],1,"The last action is undone first: LIFO."],
+["Why use an adjacency list over a matrix?",["Faster edge lookup","Uses less memory for sparse graphs","Easier to print","Works only for trees"],1,"Only existing edges are stored."]]},
+{id:"1-4-3",sec:"1.4",name:"Boolean algebra",
+pts:["Symbols: ∧ AND, ∨ OR, ¬ NOT, ⊻ XOR. Learn the gate symbols and truth tables for all four.",
+"De Morgan’s laws: ¬(A ∧ B) ≡ ¬A ∨ ¬B and ¬(A ∨ B) ≡ ¬A ∧ ¬B. Break the line, change the sign.",
+"Other laws: double negation, distribution, association, commutation, absorption (A ∨ (A ∧ B) ≡ A).",
+"Karnaugh maps: order the columns as Gray code (00, 01, 11, 10); group 1s in rectangles of 1, 2, 4 or 8, as large as possible; groups may wrap around edges.",
+"A half adder adds two bits: Sum = A ⊻ B, Carry = A ∧ B. A full adder adds two bits plus a carry in; full adders chain to add multi-bit numbers.",
+"A D-type flip-flop stores one bit: on the rising clock edge the output Q takes the value of input D and holds it until the next edge. Used in registers and memory."],
+terms:[["Gray code","Ordering where only one bit changes between neighbours"],["Rising edge","The moment the clock signal goes from 0 to 1"],["Truth table","Every input combination with its output"]],
+q:[["Simplify ¬(¬A ∧ ¬B)",["A ∧ B","A ∨ B","¬A ∨ ¬B","A"],1,"De Morgan then double negation."],
+["The Sum output of a half adder is:",["A ∧ B","A ∨ B","A ⊻ B","¬A"],2,"Sum is 1 when exactly one input is 1."],
+["In a K-map, which group size is NOT allowed?",["2","4","6","8"],2,"Groups must be powers of 2."],
+["What does a D-type flip-flop do on the rising clock edge?",["Inverts D","Copies D to Q and holds it","Resets Q to 0","Adds D to Q"],1,"It latches one bit."]]},
+{id:"1-5-1",sec:"1.5",name:"Computing related legislation",
+pts:["Data Protection Act 2018 (with UK GDPR): personal data must be processed lawfully, fairly and transparently, for specified purposes, adequate and limited, accurate, kept no longer than needed, and secure. Data subjects can access, correct and erase their data.",
+"Computer Misuse Act 1990: three offences. Unauthorised access to computer material; unauthorised access with intent to commit further offences; unauthorised acts that impair a computer (e.g. spreading malware).",
+"Copyright, Designs and Patents Act 1988: protects original work, including software, from being copied, distributed or modified without permission.",
+"Regulation of Investigatory Powers Act 2000: lets certain public bodies intercept communications and carry out surveillance for reasons such as national security or crime, and can require keys to be handed over.",
+"Exam tip: name the Act, the specific part broken, and why it applies to the scenario."],
+terms:[["Data subject","The living person the personal data is about"],["Data controller","The organisation that decides how and why personal data is processed"],["Hacking","Gaining unauthorised access to a computer system"]],
+q:[["A student guesses a teacher’s password and looks at the mark book. Which law?",["DPA 2018","Computer Misuse Act 1990","CDPA 1988","RIPA 2000"],1,"Unauthorised access to computer material."],
+["Sharing a cracked copy of paid software breaks:",["CDPA 1988","RIPA 2000","DPA 2018","CMA only"],0,"Copyright covers software."],
+["Which law lets authorities demand encryption keys?",["DPA 2018","RIPA 2000","CMA 1990","CDPA 1988"],1,"RIPA covers interception and surveillance powers."]]},
+{id:"1-5-2",sec:"1.5",name:"Moral and ethical issues",
+pts:["Computers in the workforce: automation replaces some jobs (manufacturing, checkouts) and creates others (maintenance, programming). Think about who wins and loses.",
+"Automated decision making: fast and consistent, but may be biased by its training data and hard to challenge. Who is responsible when it goes wrong?",
+"Artificial intelligence: medical diagnosis, self-driving cars, recommendation systems. Issues of accountability, bias, transparency and safety.",
+"Environmental effects: energy use of data centres, e-waste and toxic materials, mining of rare metals; versus less travel and paper.",
+"Censorship and the Internet: governments or companies filtering content; protection versus freedom of speech.",
+"Monitoring behaviour, and analysing personal information: employers, governments and companies tracking people; privacy versus security and convenience.",
+"Piracy and offensive communications; layout, colour and character sets for different cultures and accessibility.",
+"Exam tip for long answers: give both sides, use the scenario, and finish with a justified conclusion."],
+terms:[["Digital divide","The gap between people with good access to technology and those without"],["Algorithmic bias","Unfair outcomes from a system trained on biased data"],["E-waste","Discarded electronic devices"]],
+q:[["What is a strong structure for a 9 or 12 mark ethics answer?",["List as many facts as possible","Both sides applied to the scenario, then a justified conclusion","Only advantages","One-word answers"],1,"Balance, application and a conclusion reach the top band."],
+["A loan algorithm rejects people from one postcode more often. This is an example of:",["Encryption","Algorithmic bias","Censorship","Piracy"],1,"Biased training data leads to unfair decisions."],
+["Which is an environmental issue linked to computing?",["Pair programming","E-waste","Polymorphism","Normalisation"],1,"Discarded devices contain toxic materials."]]}
+];
+const SECS={"1.1":"Processors, input, output and storage","1.2":"Software and software development","1.3":"Exchanging data","1.4":"Data types, structures and algorithms","1.5":"Legal, moral, cultural and ethical issues"};
+const X={
+"1-1-1":{q:[
+["During fetch, what is copied into the MAR?",["The contents of the MDR","The contents of the PC","The contents of the ACC","The opcode"],1,"PC → MAR is the first step of fetch."],
+["Which bus carries the clock signal?",["Address bus","Data bus","Control bus","None"],2,"Timing and control signals go on the control bus."],
+["Increasing the width of the address bus from 16 to 32 bits mainly increases:",["Clock speed","The number of memory locations that can be addressed","Cache size","Number of cores"],1,"2^32 addresses instead of 2^16."],
+["What usually happens to a pipeline when a branch is taken?",["Nothing","It is flushed and refilled","It speeds up","The PC is reset to 0"],1,"Instructions already fetched after the branch are wrong and are discarded."]],
+ex:[
+["Describe the fetch stage of the fetch-decode-execute cycle, naming the registers used.",4,["Address in PC copied to MAR","PC incremented (by 1)","Instruction at the address in MAR is fetched along the data bus into the MDR","Contents of MDR copied into CIR"]],
+["Explain how pipelining improves processor performance and one situation where the benefit is lost.",3,["One instruction is fetched while another is decoded and another executed","So more instructions complete per unit time / processor is not idle","A branch/jump means the fetched instructions are wrong so the pipeline is flushed"]],
+["Explain why doubling the cache size might improve performance.",2,["More frequently used data/instructions can be held in cache","Fewer slower accesses to RAM (fewer cache misses)"]]]},
+"1-1-2":{q:[
+["Which processor type usually needs a more complex compiler?",["CISC","RISC","GPU","Neither"],1,"RISC programs need more instructions, so the compiler does more work."],
+["Why does RISC suit pipelining?",["Instructions vary in length","Instructions are simple and take similar time","It has no registers","It uses microcode"],1,"Uniform, one-cycle instructions keep each pipeline stage busy."],
+["Which task benefits least from a GPU?",["Rendering 3D graphics","Training a neural network","Running a word processor’s spell check on one word","Video encoding"],2,"A small sequential task gains nothing from thousands of parallel cores."]],
+ex:[
+["Compare RISC and CISC processors.",4,["RISC has fewer/simpler instructions; CISC has many complex instructions","RISC instructions take one cycle; CISC may take several","RISC programs are longer / more RAM; CISC programs shorter","RISC easier to pipeline / less power; CISC more transistors / more power","RISC puts more work on the compiler; CISC on the hardware"]],
+["A research lab wants to run weather simulations. Explain why it might use GPUs as co-processors.",3,["Simulation applies the same calculation to many data points","GPU has many cores that process data in parallel (SIMD)","So results are produced much faster than on a CPU alone"]]]},
+"1-1-3":{q:[
+["Which storage would you choose for a camera’s photos?",["Magnetic HDD","SD card (flash)","Blu-ray","Tape"],1,"Small, light, robust, no moving parts."],
+["Which is a disadvantage of optical media?",["Very expensive","Low capacity and slow access","Volatile","Needs a constant power supply"],1,"CD/DVD/Blu-ray hold relatively little and read slowly."],
+["Which is TRUE of RAM?",["Non-volatile","Read-only","Holds programs and data currently in use","Stores the BIOS"],2,"RAM is the working memory."]],
+ex:[
+["A school wants to store 10 years of student coursework as an archive. Recommend a storage medium and justify it.",3,["Magnetic tape / HDD (or cloud) named","High capacity at low cost per GB","Accessed rarely, so slow/sequential access is acceptable / durable for long-term storage"]],
+["State two differences between RAM and ROM.",2,["RAM is volatile, ROM non-volatile","RAM read-write, ROM read-only","RAM holds programs/data in use, ROM holds boot instructions"]]]},
+"1-2-1":{q:[
+["Which OS type must respond within a guaranteed time?",["Multi-user","Real-time","Distributed","Embedded"],1,"Real-time systems, e.g. car airbags, must respond immediately."],
+["What does the bootstrap loader do?",["Checks hardware","Loads the OS into RAM","Defragments the disk","Compiles code"],1,"After POST, the bootstrap loads the OS from storage."],
+["Which scheduling algorithm can let a long process run while short ones wait behind it?",["Round robin","First come first served","Shortest job first","Shortest remaining time"],1,"FCFS has no pre-emption."],
+["Java bytecode runs on:",["The BIOS","A virtual machine","A device driver","The GPU only"],1,"The Java Virtual Machine interprets intermediate code."]],
+ex:[
+["Explain how the processor handles an interrupt.",4,["Processor checks for interrupts at the end of each FDE cycle","If the interrupt has higher priority than the current task","Contents of registers are saved/pushed onto a stack","The relevant ISR is loaded/run (PC set to ISR address)","Registers are popped/restored and the original task continues"]],
+["Describe paging and segmentation.",4,["Paging: memory divided into fixed-size blocks","Pages are physical divisions / may not match program structure","Segmentation: memory divided into variable-size blocks","Segments are logical divisions, e.g. a whole subroutine"]],
+["Explain what virtual memory is and why it can slow a computer down.",3,["Part of secondary storage used as if it were RAM","Used when RAM is full; pages not in use are swapped out","Disk is much slower than RAM; constant swapping causes disk thrashing"]]]},
+"1-2-2":{q:[
+["Which stage produces an abstract syntax tree?",["Lexical analysis","Syntax analysis","Code generation","Optimisation"],1,"Syntax analysis checks grammar and builds the tree."],
+["A disadvantage of static linking is:",["Library must be present at run time","Larger executable file","Slower to run","Cannot use libraries"],1,"The library code is copied into every executable."],
+["Why is an interpreter useful during development?",["Produces an executable","Stops at the first error so it is easy to locate","Hides source code","Runs faster"],1,"Line-by-line execution makes debugging quick."]],
+ex:[
+["Describe what happens during lexical analysis.",3,["Whitespace and comments are removed","Code is split into tokens","Identifiers/keywords are added to the symbol table","Simple errors (e.g. invalid identifiers) reported"]],
+["A developer is releasing a game for sale. Explain why they would use a compiler rather than an interpreter for the final version.",3,["Compiled executable runs faster","Users don’t need the translator installed","Source code not distributed, protecting intellectual property"]],
+["Explain the difference between a linker and a loader.",2,["Linker combines object code and library code into one executable","Loader copies the program (and any dynamic libraries) into memory to run"]]]},
+"1-2-3":{q:[
+["Which methodology is most suitable for a safety-critical system with fixed requirements?",["RAD","Waterfall","XP","Agile"],1,"Fixed requirements and need for documentation suit waterfall (or spiral for risk)."],
+["A drawback of the waterfall model is:",["Too many prototypes","Hard to go back to an earlier stage","No documentation","Customer is in the team"],1,"Each stage is signed off before the next begins."],
+["In RAD, what does the final system usually grow from?",["The documentation","The refined prototype","The test plan","The spiral"],1,"Prototypes are improved until they become the product."]],
+ex:[
+["A start-up is building an app whose features will change as they learn about users. Recommend a methodology and justify it.",4,["Agile / XP / RAD named","Works in short iterations delivering working versions","Regular user feedback lets requirements change","Problems found early","Less up-front documentation so faster to start"]],
+["Describe two features of extreme programming.",2,["Pair programming","Test-driven development / unit tests written first","Short, frequent releases","Customer is part of the team","Collective code ownership / refactoring"]]]},
+"1-2-4":{q:[
+["What does this LMC program do? INP, STA 99, INP, ADD 99, OUT, HLT",["Outputs the first number","Outputs the sum of two inputs","Outputs the difference","Loops forever"],1,"Store the first input, then add it to the second and output."],
+["In LMC, BRP branches when the accumulator is:",["Negative","Zero or positive","Only positive","Not zero"],1,"BRP = branch if positive, which includes zero."],
+["With indirect addressing, LDA 20 loads:",["The number 20","The contents of address 20","The contents of the address stored in location 20","20 plus the index register"],2,"Location 20 holds an address; the value at that address is loaded."],
+["Which OOP concept lets a Dog class reuse code from an Animal class?",["Encapsulation","Inheritance","Polymorphism","Abstraction"],1,"Dog inherits from Animal."]],
+ex:[
+["Write an LMC program that inputs two numbers and outputs the larger.",5,["Two INP instructions with values stored (STA)","Subtract one from the other (SUB)","BRP to choose which branch","Correct number output in each case (LDA then OUT)","HLT and DAT locations declared"],"Model answer:\n      INP\n      STA A\n      INP\n      STA B\n      SUB A\n      BRP SHOWB\n      LDA A\n      OUT\n      HLT\nSHOWB LDA B\n      OUT\n      HLT\nA     DAT\nB     DAT"],
+["The following LMC program is run with the input 3. State the output and explain what the program does.\n\n      INP\n      STA N\nLOOP  LDA N\n      OUT\n      SUB ONE\n      STA N\n      BRP LOOP\n      HLT\nN     DAT\nONE   DAT 1",3,["Output: 3, 2, 1, 0","Counts down from the input to 0","Loop continues while N is zero or positive (BRP)"]],
+["Explain the difference between direct and indexed addressing.",2,["Direct: operand is the address of the data","Indexed: address = operand + index register, so it can step through an array"]],
+["Explain how polymorphism could be used in a game with classes Enemy, Ghost and Robot.",3,["Ghost and Robot inherit from Enemy","Each overrides a method such as move()","The same call enemy.move() gives different behaviour depending on the object"]]]},
+"1-3-1":{q:[
+["Run length encode: AAAABBBCC",["4A3B2C","AAAA3B2C","432ABC","9ABC"],0,"Each run becomes a count and a value."],
+["Which is a weakness of symmetric encryption?",["Very slow","The key must be shared securely","Uses two keys","Cannot encrypt text"],1,"If the key is intercepted, all messages can be read."],
+["A digital signature proves:",["The message is compressed","Who sent it and that it hasn’t changed","The message is lossy","The receiver’s identity"],1,"Only the sender’s private key could have produced it."]],
+ex:[
+["Explain how asymmetric encryption allows Alice to send Bob a message only he can read.",3,["Alice encrypts the message with Bob’s public key","Only Bob’s private key can decrypt it","Bob’s private key is never shared, so interception is useless"]],
+["A website stores passwords as hashes. Explain how a user is checked at login.",3,["User enters password","The entered password is hashed using the same algorithm","The hash is compared with the stored hash; match = access"]],
+["Explain why lossy compression is suitable for streaming music but not for a spreadsheet.",3,["Lossy permanently removes data to make files much smaller","Removed sounds are hard for humans to hear, so music is acceptable / streams faster","Spreadsheet must be identical when decompressed so needs lossless"]]]},
+"1-3-2":{q:[
+["Which SQL returns names of students in Year 12, alphabetically? Table: Student(ID, Name, Year)",["SELECT Name FROM Student WHERE Year = 12 ORDER BY Name","SELECT * WHERE Year = 12","GET Name FROM Student","SELECT Name ORDER BY Year"],0,"SELECT fields FROM table WHERE condition ORDER BY field."],
+["Which SQL changes a student’s year?",["INSERT INTO","UPDATE Student SET Year = 13 WHERE ID = 5","DROP Year","ALTER Year"],1,"UPDATE ... SET ... WHERE."],
+["What does referential integrity prevent?",["Duplicate primary keys","A foreign key pointing to a record that doesn’t exist","Slow queries","Encryption"],1,"Links between tables must stay valid."]],
+ex:[
+["Tables: Customer(CustomerID, Name, Town) and Order(OrderID, CustomerID, Date, Total). Write SQL to show the name and order total of every order over £100 from customers in Leeds.",4,["SELECT Customer.Name, Order.Total","FROM Customer JOIN Order (or FROM both tables)","ON / WHERE Customer.CustomerID = Order.CustomerID","WHERE Customer.Town = \"Leeds\" AND Order.Total > 100"],"SELECT Customer.Name, Order.Total\nFROM Customer\nJOIN Order ON Customer.CustomerID = Order.CustomerID\nWHERE Customer.Town = \"Leeds\" AND Order.Total > 100;"],
+["Explain what is meant by a table being in third normal form.",2,["It is in second normal form","No transitive dependencies: every non-key field depends only on the primary key"]],
+["Two bank clerks try to update the same account at once. Explain how record locking prevents an error, and a problem it can cause.",3,["The first transaction locks the record","Second user cannot change it until the lock is released, so no update is lost","Deadlock if two transactions each wait for a record the other has locked"]]]},
+"1-3-3":{q:[
+["Which protocol is used to send email to a mail server?",["POP3","SMTP","FTP","HTTP"],1,"SMTP sends; POP3/IMAP retrieve."],
+["At which TCP/IP layer are MAC addresses used?",["Application","Transport","Network","Link"],3,"The link layer moves frames between nodes on one network."],
+["A firewall:",["Speeds up the network","Filters traffic by rules on ports and addresses","Converts domain names","Assigns IP addresses"],1,"It blocks or allows packets."]],
+ex:[
+["Describe how a packet is sent across the Internet using packet switching.",4,["Data split into packets, each with a header (source, destination, sequence number)","Each packet routed independently by routers / may take different routes","Hops between routers based on the destination IP address","Packets reassembled in order at the destination; missing ones requested again"]],
+["Explain the purpose of the transport layer in the TCP/IP stack.",3,["Splits data into packets and numbers them","Sets up the connection between ports on the hosts","Checks packets arrived and requests resends / reassembles in order"]],
+["A small office is choosing between client-server and peer-to-peer. Give one advantage of each.",2,["Client-server: central backups/security/management","Peer-to-peer: cheaper / no single point of failure / no server needed"]]]},
+"1-3-4":{q:[
+["Which HTML creates a link to bbc.co.uk?",["<link>bbc.co.uk</link>","<a href=\"https://bbc.co.uk\">BBC</a>","<a src=\"bbc.co.uk\">","<href>bbc</href>"],1,"The anchor tag with href."],
+["What does this CSS do? .warning { color: red; }",["Makes the element with id warning red","Makes text red in every element with class=\"warning\"","Makes all text red","Nothing"],1,"A dot selects a class."],
+["What is output? let x = 0; for (let i = 1; i <= 3; i++) { x = x + i; } console.log(x);",["3","6","0","123"],1,"1 + 2 + 3 = 6."],
+["What does document.getElementById(\"total\").innerHTML = \"10\"; do?",["Creates an element","Changes the content of the element with id total to 10","Deletes the element","Alerts 10"],1,"innerHTML replaces the element’s content."],
+["Which tag gives a numbered list?",["<ul>","<ol>","<li>","<list>"],1,"ol = ordered list; ul = bullets; li = each item."]],
+ex:[
+["Write the HTML for a page with a heading \"Revision\", a paragraph \"Good luck\" and an image called logo.png.",3,["<h1>Revision</h1>","<p>Good luck</p>","<img src=\"logo.png\"> (alt attribute is good practice)"],"<h1>Revision</h1>\n<p>Good luck</p>\n<img src=\"logo.png\" alt=\"School logo\">"],
+["Write a JavaScript function check() that reads the value of a text box with id \"age\" and changes the text of a paragraph with id \"msg\" to \"Too young\" if the age is under 16, or \"OK\" otherwise.",4,["Function defined: function check() { ... }","Value read with document.getElementById(\"age\").value","IF statement comparing to 16 (converting to a number)","Output written with document.getElementById(\"msg\").innerHTML"],"function check() {\n  let age = Number(document.getElementById(\"age\").value);\n  if (age < 16) {\n    document.getElementById(\"msg\").innerHTML = \"Too young\";\n  } else {\n    document.getElementById(\"msg\").innerHTML = \"OK\";\n  }\n}"],
+["Write CSS so that every element with class \"box\" has a blue background and 10 pixel padding, and the element with id \"title\" has 30px text.",3,[".box selector with background-color: blue","padding: 10px","#title { font-size: 30px; }"],".box {\n  background-color: blue;\n  padding: 10px;\n}\n#title {\n  font-size: 30px;\n}"],
+["Pages A and B both link to C. A has 2 outbound links and PR 1; B has 1 outbound link and PR 0.5. Using d = 0.85, calculate PR(C).",3,["PR(C) = (1 − 0.85) + 0.85 × (1/2 + 0.5/1)","= 0.15 + 0.85 × 1","= 1.0"]],
+["Explain why a login form should be validated both client-side and server-side.",3,["Client-side gives instant feedback and reduces server load","Client-side can be bypassed/disabled by the user","Server-side check is secure / protects the database (e.g. from SQL injection)"]]]},
+"1-4-1":{q:[
+["What is 01101100 in hexadecimal?",["6C","D6","6B","C6"],0,"0110 = 6, 1100 = C."],
+["Add 01011010 + 00110101 in binary:",["10001111","10011111","10001101","01111111"],0,"90 + 53 = 143 = 10001111."],
+["Which floating-point change increases range?",["More mantissa bits","More exponent bits","Fewer exponent bits","Normalising"],1,"The exponent controls how far the point moves."],
+["What is the result of 10110110 AND 00001111?",["00000110","10111111","10111001","00001111"],0,"The mask keeps only the lower 4 bits."],
+["A logical shift left of 2 places on an unsigned integer:",["Divides by 4","Multiplies by 4","Adds 2","Negates it"],1,"Each place left doubles the value (if no bits are lost)."]],
+ex:[
+["Convert −45 into 8-bit two’s complement. Show your working.",2,["45 = 00101101","Flip and add 1 = 11010011"]],
+["A floating-point number has a 5-bit mantissa and 3-bit exponent, both two’s complement: mantissa 01100, exponent 011. Convert it to denary.",3,["Exponent 011 = 3","Move point 3 places right: 0110.0","= 6"]],
+["Normalise the floating-point number: mantissa 00011010, exponent 0101 (both two’s complement).",3,["Shift mantissa left until it starts 01: 01101000 (2 places)","Reduce exponent by 2","Exponent 0011"]],
+["Explain why Unicode replaced ASCII for many applications.",2,["ASCII uses 7/8 bits so only 128/256 characters","Unicode uses up to 32 bits so can represent every language and symbols/emoji"]]]},
+"1-4-2":{q:[
+["Push 4, push 7, pop, push 2. What is on top?",["4","7","2","Empty"],2,"After popping 7, pushing 2 puts it on top."],
+["Insert 50, 30, 70, 20, 40 into an empty BST. What is 40’s parent?",["50","30","20","70"],1,"40 < 50 goes left to 30, then 40 > 30 goes right of 30."],
+["Pre-order traversal of the BST from 50, 30, 70, 20, 40 gives:",["20 30 40 50 70","50 30 20 40 70","20 40 30 70 50","50 70 30 40 20"],1,"Node, left subtree, right subtree."],
+["A circular queue’s rear pointer is at the last index. On the next enqueue it moves to:",["Error always","Index 0 if that slot is free","The front pointer","The middle"],1,"It wraps around to reuse space."]],
+ex:[
+["Describe how an item is added to a linked list in alphabetical order.",4,["Check there is free space / create a new node and store the data","Traverse from the start pointer comparing data to find the correct position","New node’s pointer set to the following node","Previous node’s pointer (or start pointer) set to point to the new node"]],
+["Describe the steps to pop an item from a stack implemented as an array.",3,["Check if the stack is empty (underflow)","Return/copy the item at the top pointer","Decrement the top pointer"]],
+["Explain the difference between depth-first and breadth-first traversal of a graph.",4,["Depth-first goes as far as possible along a branch before backtracking","Depth-first uses a stack","Breadth-first visits all neighbours of a node before moving further","Breadth-first uses a queue"]],
+["Explain what a collision is in a hash table and one way to deal with it.",3,["Two keys produce the same hash/index","Linear probing: store in the next free slot","Or chaining: each slot holds a linked list of items"]]]},
+"1-4-3":{q:[
+["Simplify A ∧ (A ∨ B)",["A ∧ B","A","B","A ∨ B"],1,"Absorption."],
+["Which expression matches: output is 1 only when A and B are different?",["A ∧ B","A ∨ B","A ⊻ B","¬(A ∨ B)"],2,"That is XOR."],
+["Simplify (A ∧ B) ∨ (A ∧ ¬B)",["A","B","A ∧ B","1"],0,"Factor A: A ∧ (B ∨ ¬B) = A ∧ 1 = A."],
+["Simplify ¬(A ∨ ¬B)",["¬A ∧ B","A ∧ ¬B","¬A ∨ B","A ∨ B"],0,"De Morgan: ¬A ∧ ¬¬B = ¬A ∧ B."],
+["How many inputs does a full adder have?",["1","2","3","4"],2,"A, B and carry in."]],
+ex:[
+["Simplify ¬(¬A ∨ B) ∨ (A ∧ B). Name each law you use.",3,["De Morgan: ¬¬A ∧ ¬B = A ∧ ¬B","So (A ∧ ¬B) ∨ (A ∧ B) = A ∧ (¬B ∨ B) by distribution","= A ∧ 1 = A (complement, identity)"]],
+["Use a Karnaugh map to simplify Q, where Q = 1 for (A,B,C) = 010, 011, 110, 111 and 0 otherwise.",3,["K-map drawn with Gray code columns (00, 01, 11, 10)","One group of four 1s covering every cell where B = 1","Q = B"]],
+["An alarm (Q) sounds if the door sensor (D) is triggered while the system is armed (A), or if the panic button (P) is pressed. Write a Boolean expression and draw the logic circuit.",3,["Q = (D ∧ A) ∨ P","AND gate with inputs D and A","OR gate combining the AND output with P"]],
+["Draw a half adder and state its outputs when A = 1 and B = 1.",3,["XOR gate giving Sum","AND gate giving Carry, both fed by A and B","Sum = 0, Carry = 1"]],
+["Describe the purpose and behaviour of a D-type flip-flop.",3,["Stores/remembers one bit (memory element in registers)","Has a data input D and a clock input","On the rising edge of the clock, Q takes the value of D and holds it until the next rising edge"]]]},
+"1-5-1":{q:[
+["A company keeps customer records for 20 years with no reason. Which DPA principle is broken?",["Accuracy","Storage limitation","Security","Purpose"],1,"Data must not be kept longer than necessary."],
+["Writing and spreading ransomware is covered by:",["CMA 1990 (unauthorised acts that impair a computer)","DPA 2018","CDPA 1988","RIPA 2000"],0,"It impairs the operation of computers."],
+["Under the DPA, a person can request a copy of their data. This is a:",["Subject access request","Warrant","Licence","Firewall"],0,"Data subjects have a right of access."]],
+ex:[
+["A hacker accesses a company’s network and uses customer details to commit fraud. Identify the Act and the specific offence.",2,["Computer Misuse Act 1990","Unauthorised access with intent to commit or facilitate further offences"]],
+["A school stores pupils’ medical information. Describe three ways it must follow the Data Protection Act 2018.",3,["Kept secure (passwords, encryption, access levels)","Only used for the stated purpose","Kept accurate and up to date","Not kept longer than needed","Not shared without lawful reason; pupils/parents can see it"]]]},
+"1-5-2":{q:[
+["Which is an argument FOR automated decision making?",["Hard to appeal","Fast and consistent","May contain bias","No human responsibility"],1,"Machines apply the same rules quickly every time."],
+["Which is a privacy concern?",["Employers monitoring staff keystrokes","Using lossless compression","Pair programming","RISC processors"],0,"Monitoring can intrude on personal privacy."]],
+ex:[
+["Discuss the impact of self-driving cars on society. (Write a short paragraph for each side and a conclusion.)",9,["Fewer accidents caused by human error","Mobility for people who cannot drive","Job losses for drivers (taxis, lorries)","Who is responsible in a crash / legal accountability","Ethical decisions programmed in (e.g. unavoidable collisions)","Security risk of hacking","Justified conclusion weighing both sides"]],
+["Explain two environmental issues caused by the growth of computing.",4,["E-waste: discarded devices with toxic materials, often shipped abroad","Energy use of data centres and devices, carbon emissions","Mining of rare metals damages environments","Each point explained, not just named"]]]}
+};
+const NOTES={
+"1-1-1":`<p>The processor (CPU) runs programs by repeatedly fetching an instruction from memory, working out what it means, and carrying it out. Everything in this topic explains how the parts of the CPU work together to do that, and what makes it faster.</p>
+<h4>The main components</h4>
+<table class="nt"><thead><tr><th>Component</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Arithmetic Logic Unit (ALU)</td><td>Carries out arithmetic (add, subtract) and logical operations (AND, OR, comparisons). Results usually go to the accumulator.</td></tr>
+<tr><td>Control Unit (CU)</td><td>Decodes each instruction and sends control signals to the other components, telling them what to do and when. It is synchronised by the clock.</td></tr>
+<tr><td>Registers</td><td>Tiny, very fast storage locations inside the CPU, each with a specific job.</td></tr>
+<tr><td>Cache</td><td>Fast memory between the registers and RAM that holds copies of frequently used instructions and data.</td></tr>
+<tr><td>Buses</td><td>Sets of parallel wires that carry addresses, data and control signals between the CPU, memory and I/O.</td></tr></tbody></table>
+<h4>Registers you must know</h4>
+<table class="nt"><thead><tr><th>Register</th><th>Holds</th></tr></thead><tbody>
+<tr><td>Program Counter (PC)</td><td>The address of the next instruction to fetch. It is incremented during each fetch, or changed by a branch.</td></tr>
+<tr><td>Memory Address Register (MAR)</td><td>The address in memory that is about to be read from or written to.</td></tr>
+<tr><td>Memory Data Register (MDR)</td><td>The data or instruction just read from memory, or about to be written to memory. It is the only register that talks to the data bus.</td></tr>
+<tr><td>Current Instruction Register (CIR)</td><td>The instruction currently being decoded and executed, split into opcode and operand.</td></tr>
+<tr><td>Accumulator (ACC)</td><td>The result of calculations done by the ALU.</td></tr></tbody></table>
+<h4>The three buses</h4>
+<ul><li><b>Address bus:</b> carries memory addresses from the CPU (MAR) to memory. One way only. Its width decides how many locations can be addressed: n wires give 2<sup>n</sup> addresses.</li>
+<li><b>Data bus:</b> carries data and instructions between the CPU (MDR) and memory or I/O. Two way. Its width decides how many bits move at once (the word size).</li>
+<li><b>Control bus:</b> carries signals such as memory read, memory write, clock, interrupt request and bus request. Two way.</li></ul>
+<h4>The fetch-decode-execute cycle</h4>
+<p>Step through the animation below. Watch which register changes at each step and which bus carries the value.</p>
+[[anim:fde]]
+<ol><li><b>Fetch:</b> PC is copied to MAR. PC is incremented. The address travels on the address bus and a read signal on the control bus; the instruction at that address comes back on the data bus into the MDR. MDR is copied into the CIR.</li>
+<li><b>Decode:</b> the CU splits the instruction in the CIR into opcode and operand and works out what to do.</li>
+<li><b>Execute:</b> the instruction is carried out, for example loading a value into the ACC, adding using the ALU, storing ACC to memory, or changing the PC for a branch.</li></ol>
+<h4>What affects performance</h4>
+<ul><li><b>Clock speed:</b> the number of cycles per second (GHz). Faster clock, more instructions per second, but more heat.</li>
+<li><b>Number of cores:</b> each core can run its own instructions, so independent tasks run at the same time. Software must be written to use several cores, and some tasks cannot be split, so two cores is never exactly twice as fast.</li>
+<li><b>Cache:</b> more cache means more of what the CPU needs is close by, so fewer slow trips to RAM. Cache is arranged in levels: L1 is smallest and fastest, L2 and L3 are larger and slower.</li></ul>
+<h4>Pipelining</h4>
+<p>Without pipelining, the CPU finishes one instruction completely before starting the next. With pipelining, while one instruction is executing, the next is being decoded and the one after is being fetched. Step through the clock ticks to compare.</p>
+[[anim:pipe]]
+<p>The catch: if an instruction branches, the instructions already fetched after it are the wrong ones. The pipeline is <b>flushed</b> and refilled, losing a few cycles.</p>
+<h4>Von Neumann, Harvard and contemporary architecture</h4>
+<table class="nt"><thead><tr><th></th><th>Von Neumann</th><th>Harvard</th></tr></thead><tbody>
+<tr><td>Memory</td><td>One memory shared by instructions and data</td><td>Separate memories for instructions and data</td></tr>
+<tr><td>Buses</td><td>One set of buses</td><td>Separate buses, so both can be fetched at the same time</td></tr>
+<tr><td>Good for</td><td>General-purpose computers; simpler and cheaper</td><td>Embedded systems and digital signal processors, where speed is critical and memories can be sized separately</td></tr></tbody></table>
+<p>Most modern CPUs mix the two: main memory is Von Neumann, but inside the CPU there are separate L1 caches for instructions and data, which is Harvard-style.</p>`,
+"1-1-2":`<p>Not all processors are designed the same way. The two big questions are how complex each instruction is (CISC or RISC), and how many things the chip can do at once (multicore, GPU, parallel).</p>
+<h4>CISC and RISC</h4>
+<table class="nt"><thead><tr><th></th><th>CISC (Complex Instruction Set)</th><th>RISC (Reduced Instruction Set)</th></tr></thead><tbody>
+<tr><td>Instructions</td><td>Large set, many complex and variable length</td><td>Small set of simple, fixed-length instructions</td></tr>
+<tr><td>Cycles per instruction</td><td>Often several</td><td>Usually one</td></tr>
+<tr><td>Program length</td><td>Shorter, so less RAM</td><td>Longer, more instructions needed</td></tr>
+<tr><td>Who does the work</td><td>The hardware</td><td>The compiler</td></tr>
+<tr><td>Pipelining</td><td>Harder, because instructions vary</td><td>Easy, because instructions are uniform</td></tr>
+<tr><td>Power and heat</td><td>More transistors, more power</td><td>Fewer transistors, less power and heat</td></tr>
+<tr><td>Typical use</td><td>Desktop and laptop (x86)</td><td>Phones, tablets, embedded devices, newer laptops (ARM)</td></tr></tbody></table>
+<p class="eg">Example: to multiply two numbers held in memory, a CISC chip might have one instruction, MULT A,B. A RISC chip would use LOAD, LOAD, PROD, STORE: four simple instructions, each one cycle.</p>
+<h4>GPUs</h4>
+<p>A CPU has a few powerful cores that are good at varied, sequential work. A GPU has hundreds or thousands of simpler cores that all run the same instruction on different data at the same time. This is called SIMD (Single Instruction, Multiple Data). Press play to see why that matters for a job like shading every pixel of an image.</p>
+[[anim:gpu]]
+<p>Because of this, GPUs are used as co-processors for far more than graphics: machine learning, scientific modelling, video encoding, and cryptocurrency mining. They are poor at tasks that cannot be split into many identical pieces.</p>
+<h4>Multicore and parallel systems</h4>
+<ul><li>A <b>multicore</b> processor has two or more independent cores on one chip, each able to fetch, decode and execute.</li>
+<li><b>Parallel processing</b> means splitting a task so parts run at the same time, on several cores or several processors.</li>
+<li>Speed-up depends on how much of the task can be split. Splitting work, sharing data between cores and combining results all cost time, so 4 cores rarely gives 4 times the speed.</li></ul>`,
+"1-1-3":`<p>Exam questions in this topic nearly always give a scenario and ask you to choose and justify a device. Learn the strengths and weaknesses of each type, then always link them back to the scenario.</p>
+<h4>Choosing devices</h4>
+<p>For any input, output or storage question think about: <b>capacity, speed, portability, durability, reliability and cost</b>. Name the device, then give a reason tied to the user, for example "a barcode scanner, because a busy checkout needs fast, accurate input with no typing".</p>
+<h4>Secondary storage</h4>
+<table class="nt"><thead><tr><th>Type</th><th>How it works</th><th>Strengths</th><th>Weaknesses</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Magnetic (HDD, tape)</td><td>Magnetised regions on spinning platters or tape read by a head</td><td>Very cheap per GB, huge capacity</td><td>Moving parts: slower, fragile, noisy; tape is sequential</td><td>Servers, backups, archives</td></tr>
+<tr><td>Flash (SSD, USB, SD)</td><td>Electrons trapped in NAND memory cells</td><td>Fast, no moving parts, robust, silent, low power</td><td>Higher cost per GB, limited write cycles</td><td>Laptops, phones, cameras, boot drives</td></tr>
+<tr><td>Optical (CD, DVD, Blu-ray)</td><td>Laser reads pits and lands on a disc</td><td>Cheap to produce, portable</td><td>Low capacity, slow, scratches</td><td>Distributing media and software</td></tr></tbody></table>
+<h4>RAM and ROM</h4>
+<table class="nt"><thead><tr><th></th><th>RAM</th><th>ROM</th></tr></thead><tbody>
+<tr><td>Volatile?</td><td>Yes, contents lost when power is off</td><td>No, keeps its contents</td></tr>
+<tr><td>Read and write?</td><td>Read and write</td><td>Read only (in normal use)</td></tr>
+<tr><td>Holds</td><td>The OS, programs and data currently in use</td><td>The boot program (BIOS/firmware) needed to start the computer</td></tr>
+<tr><td>Size</td><td>Gigabytes</td><td>Small</td></tr></tbody></table>
+<h4>Virtual storage</h4>
+<p>Virtual storage presents storage spread over many physical devices as if it were one drive. Examples are network-attached storage (NAS), storage area networks and cloud storage. Users and programs don't need to know where the data physically lives. Do not confuse it with virtual memory, which is part of the OS topic.</p>`
+};
+Object.assign(NOTES,{
+"1-2-1":`<p>Systems software runs and manages the computer itself, rather than doing a user's task. The most important piece is the operating system (OS), which sits between the hardware and every application.</p>
+<h4>What the operating system does</h4>
+<ul><li><b>Memory management:</b> decides which programs and data are in RAM, keeps processes from overwriting each other, and uses virtual memory when RAM is full.</li>
+<li><b>Processor scheduling:</b> decides which process runs next, so many programs appear to run at once.</li>
+<li><b>Interrupt handling:</b> responds to signals from hardware and software that need attention.</li>
+<li><b>Peripheral management:</b> controls devices through device drivers.</li>
+<li><b>File management, security and the user interface:</b> organises storage, controls access with accounts and permissions, and provides a GUI or command line.</li></ul>
+<h4>Memory management</h4>
+<table class="nt"><thead><tr><th>Technique</th><th>How it works</th></tr></thead><tbody>
+<tr><td>Paging</td><td>Memory is split into equal, fixed-size blocks called pages. A program's pages can be stored anywhere in RAM; a page table keeps track. Pages are physical divisions and may cut a program part-way through a routine.</td></tr>
+<tr><td>Segmentation</td><td>Memory is split into variable-size logical blocks that match the program's structure, such as a whole subroutine or data structure.</td></tr>
+<tr><td>Virtual memory</td><td>When RAM is full, pages not currently needed are moved to an area of secondary storage. They are swapped back in when needed. Too much swapping is called <b>disk thrashing</b> and makes the computer very slow, because the disk is far slower than RAM.</td></tr></tbody></table>
+<h4>Interrupts</h4>
+<p>An interrupt is a signal to the processor that something needs attention: a key press, a printer out of paper, a timer, or a software error. Interrupts have priorities.</p>
+<ol><li>At the end of each fetch-decode-execute cycle, the CPU checks the interrupt register.</li>
+<li>If there is an interrupt with a higher priority than the current task, the contents of the registers are pushed onto a stack.</li>
+<li>The PC is loaded with the address of the correct Interrupt Service Routine (ISR), which runs.</li>
+<li>When the ISR finishes, the saved values are popped off the stack and the original task carries on. If another higher-priority interrupt arrives during an ISR, it is handled the same way, which is why a stack is used.</li></ol>
+<h4>Scheduling algorithms</h4>
+<p>Choose an algorithm and step through it. Watch the order the jobs run in and how long each one waits.</p>
+[[anim:sched]]
+<table class="nt"><thead><tr><th>Algorithm</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr></thead><tbody>
+<tr><td>Round robin</td><td>Each process gets a fixed time slice in turn</td><td>Fair; every process makes progress</td><td>Ignores priority; long jobs take a long time</td></tr>
+<tr><td>First come first served</td><td>Run in the order they arrive, to completion</td><td>Simple, no starvation</td><td>Short jobs stuck behind long ones</td></tr>
+<tr><td>Shortest job first</td><td>The process with the shortest total time runs next</td><td>Low average waiting time</td><td>Needs to know job lengths; long jobs can starve</td></tr>
+<tr><td>Shortest remaining time</td><td>Like SJF but pre-emptive: a new shorter job can take over</td><td>Very low average waiting time</td><td>Long jobs can starve; more switching</td></tr>
+<tr><td>Multi-level feedback queues</td><td>Several queues with different priorities; processes move between them depending on behaviour</td><td>Flexible, favours interactive tasks</td><td>Complex to set up</td></tr></tbody></table>
+<h4>Types of operating system</h4>
+<table class="nt"><thead><tr><th>Type</th><th>Description and example</th></tr></thead><tbody>
+<tr><td>Distributed</td><td>Runs across several computers so they act as one, sharing the load.</td></tr>
+<tr><td>Embedded</td><td>Built into a device with a single purpose, such as a washing machine; small and efficient.</td></tr>
+<tr><td>Multi-tasking</td><td>Appears to run many programs at once by switching quickly between them (desktop OS).</td></tr>
+<tr><td>Multi-user</td><td>Lets many users share one computer's resources, often a mainframe or server; a scheduler shares processor time fairly.</td></tr>
+<tr><td>Real-time</td><td>Guarantees a response within a fixed time; used for safety-critical systems such as airbags or autopilots.</td></tr></tbody></table>
+<h4>BIOS, device drivers and virtual machines</h4>
+<ul><li><b>BIOS:</b> stored in ROM/flash. When the computer starts it runs the POST (Power On Self Test) to check the hardware, then the bootstrap loader loads the OS from storage into RAM.</li>
+<li><b>Device drivers:</b> software that translates the OS's general instructions into commands a specific piece of hardware understands. Different for each device and each OS.</li>
+<li><b>Virtual machines:</b> software that behaves like a separate computer. Uses include running one OS inside another, testing software safely, running old software, and running intermediate code such as Java bytecode on any platform.</li></ul>`,
+"1-2-2":`<p>Application software lets users do useful tasks. This topic covers the kinds of software, how source code is licensed, and how human-written code becomes something the processor can run.</p>
+<h4>Kinds of software</h4>
+<ul><li><b>Applications:</b> software for user tasks, such as word processors, spreadsheets, databases, web browsers and games.</li>
+<li><b>Utilities:</b> small programs that maintain the computer, such as compression, disk defragmentation, backup, antivirus and file management.</li></ul>
+<h4>Open source and closed source</h4>
+<table class="nt"><thead><tr><th></th><th>Open source</th><th>Closed source (proprietary)</th></tr></thead><tbody>
+<tr><td>Source code</td><td>Available to view, change and share</td><td>Kept secret; only the compiled program is supplied</td></tr>
+<tr><td>Cost</td><td>Usually free</td><td>Usually paid licence</td></tr>
+<tr><td>Support</td><td>Community forums; quality varies</td><td>Official support and updates</td></tr>
+<tr><td>Customising</td><td>Can be modified to fit exact needs</td><td>Cannot be modified</td></tr>
+<tr><td>Security</td><td>Many people can spot and fix flaws, but attackers can read it too</td><td>Flaws are hidden but only the company can fix them</td></tr></tbody></table>
+<h4>Translators</h4>
+<table class="nt"><thead><tr><th></th><th>Compiler</th><th>Interpreter</th><th>Assembler</th></tr></thead><tbody>
+<tr><td>Translates</td><td>Whole high-level program at once into machine code</td><td>High-level code one line at a time, running each line</td><td>Assembly language into machine code</td></tr>
+<tr><td>Output</td><td>An executable file</td><td>No executable; runs directly</td><td>Machine code (roughly one-to-one)</td></tr>
+<tr><td>Speed</td><td>Fast to run once compiled</td><td>Slower, translated every time</td><td>Fast</td></tr>
+<tr><td>Errors</td><td>All reported after compiling</td><td>Stops at the first error, easy to debug</td><td>Reported when assembling</td></tr>
+<tr><td>Distribution</td><td>Source code stays private; executable is platform-specific</td><td>User needs the source and the interpreter</td><td>Specific to one processor family</td></tr></tbody></table>
+<h4>Stages of compilation</h4>
+<p>Step through one line of code as it moves through the compiler.</p>
+[[anim:compile]]
+<ol><li><b>Lexical analysis:</b> whitespace and comments are removed; the code is split into tokens; identifiers are added to the symbol table.</li>
+<li><b>Syntax analysis:</b> tokens are checked against the rules of the language; an abstract syntax tree is built; syntax errors are reported.</li>
+<li><b>Code generation:</b> object code (machine code) is produced from the tree.</li>
+<li><b>Optimisation:</b> the code is made faster or smaller, for example removing unused variables or repeated calculations. Too much optimisation can make compiling slow.</li></ol>
+<h4>Libraries, linkers and loaders</h4>
+<ul><li><b>Libraries:</b> collections of pre-written, tested code (such as maths or graphics routines) that save time and reduce errors.</li>
+<li><b>Linker:</b> combines the compiled program with library code into one executable. <b>Static linking</b> copies the library code into the file (bigger, but self-contained). <b>Dynamic linking</b> keeps a reference, and the library is loaded when the program runs (smaller, shared, but must be present on the computer).</li>
+<li><b>Loader:</b> part of the OS that copies the program and any dynamic libraries into RAM so it can run.</li></ul>`,
+"1-2-3":`<p>A software development methodology is the overall plan for how a project moves from an idea to a working, maintained system. In the exam you must choose one for a scenario and justify it.</p>
+<h4>The stages every method includes</h4>
+<p>Analysis (what is needed), design (how it will work), implementation (writing code), testing, and evaluation and maintenance. The methods differ in the order and how often they repeat.</p>
+<h4>The methodologies</h4>
+<table class="nt"><thead><tr><th>Method</th><th>How it works</th><th>Advantages</th><th>Disadvantages</th><th>Suits</th></tr></thead><tbody>
+<tr><td>Waterfall</td><td>Each stage is completed and signed off before the next begins</td><td>Clear structure, deadlines and documentation; easy to manage</td><td>Inflexible; hard to go back; user sees little until the end</td><td>Projects with fixed, well-understood requirements</td></tr>
+<tr><td>Agile</td><td>Short iterations (sprints) each deliver a working part; regular feedback</td><td>Copes with changing requirements; problems found early</td><td>Less documentation; needs the client to be involved often</td><td>Projects where requirements will change</td></tr>
+<tr><td>Extreme Programming (XP)</td><td>An agile method using pair programming, test-driven development, very short releases and a customer in the team</td><td>High quality code; constant feedback</td><td>Needs a committed customer and close teamwork; little documentation</td><td>Small to medium teams with an available customer</td></tr>
+<tr><td>Spiral</td><td>Repeated loops of: set objectives, analyse risks, build and test, plan the next loop</td><td>Risks found and reduced early; good for big projects</td><td>Expensive; needs risk-analysis expertise</td><td>Large, high-risk or safety-critical projects</td></tr>
+<tr><td>Rapid Application Development (RAD)</td><td>Quick prototypes refined through user feedback until they become the final system</td><td>Fast; users get what they want; good for interfaces</td><td>Code quality can suffer; hard to scale to big systems</td><td>Small projects where the user can test prototypes</td></tr></tbody></table>
+<p class="eg">Exam tip: say which method, then link two or three features to the scenario. "The client is unsure what they want and is available weekly, so RAD lets them test prototypes and shape the final system."</p>`,
+"1-2-4":`<p>Different kinds of programming language, or paradigms, suit different problems. You need to know procedural and object-oriented programming, and how low-level assembly language works, using Little Man Computer (LMC).</p>
+<h4>Paradigms</h4>
+<ul><li><b>Procedural:</b> a sequence of instructions grouped into procedures and functions, using sequence, selection and iteration (Python, C).</li>
+<li><b>Object-oriented:</b> the program is built from objects that hold data and the methods that act on it (Java, C#).</li>
+<li><b>Declarative:</b> you describe the result you want rather than the steps; includes functional (Haskell) and logic (Prolog) languages, and SQL.</li>
+<li><b>Assembly:</b> low-level, one mnemonic per machine instruction, specific to a processor family.</li></ul>
+<h4>Little Man Computer</h4>
+<table class="nt"><thead><tr><th>Mnemonic</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>INP</td><td>Input a number into the accumulator</td></tr><tr><td>OUT</td><td>Output the accumulator</td></tr>
+<tr><td>LDA x</td><td>Load the value at address x into the accumulator</td></tr><tr><td>STA x</td><td>Store the accumulator at address x</td></tr>
+<tr><td>ADD x / SUB x</td><td>Add or subtract the value at address x to or from the accumulator</td></tr>
+<tr><td>BRA x</td><td>Branch always to x</td></tr><tr><td>BRZ x</td><td>Branch to x if the accumulator is zero</td></tr><tr><td>BRP x</td><td>Branch to x if the accumulator is zero or positive</td></tr>
+<tr><td>HLT</td><td>Stop</td></tr><tr><td>DAT</td><td>Reserve a memory location (with an optional starting value)</td></tr></tbody></table>
+<p>Pick a program, set the inputs, and step through it. Watch the PC, the accumulator, memory and the output.</p>
+[[anim:lmc]]
+<h4>Addressing modes</h4>
+<table class="nt"><thead><tr><th>Mode</th><th>The operand is...</th><th>Example</th></tr></thead><tbody>
+<tr><td>Immediate</td><td>The actual value to use</td><td>LDA #5 loads 5</td></tr>
+<tr><td>Direct</td><td>The address holding the value</td><td>LDA 5 loads the value in address 5</td></tr>
+<tr><td>Indirect</td><td>An address that holds another address, which holds the value</td><td>LDA 5, where address 5 holds 20, loads the value in address 20</td></tr>
+<tr><td>Indexed</td><td>A base address, added to the index register</td><td>Base 100 + index 3 loads address 103; ideal for stepping through arrays</td></tr></tbody></table>
+<h4>Object-oriented programming</h4>
+<ul><li><b>Class:</b> a template defining attributes and methods. <b>Object:</b> an instance of a class, made by calling its constructor (instantiation).</li>
+<li><b>Encapsulation:</b> attributes are private and accessed only through public methods such as getters and setters, protecting the data.</li>
+<li><b>Inheritance:</b> a subclass takes all the attributes and methods of its superclass and can add its own or change them.</li>
+<li><b>Polymorphism:</b> the same method name behaves differently depending on the object's class, usually by a subclass <b>overriding</b> a method.</li></ul>
+<pre>class Animal:
+    def __init__(self, name):
+        self.__name = name          # private attribute (encapsulation)
+    def getName(self):
+        return self.__name
+    def speak(self):
+        return "..."
+
+class Dog(Animal):                  # inheritance
+    def speak(self):                # overriding (polymorphism)
+        return "Woof"</pre>`
+});
+Object.assign(NOTES,{
+"1-3-1":`<p>When data is sent or stored, we often want it smaller (compression), secret (encryption), or checkable and quick to find (hashing). Each solves a different problem, so be precise about which one a question is asking for.</p>
+<h4>Lossy and lossless compression</h4>
+<table class="nt"><thead><tr><th></th><th>Lossy</th><th>Lossless</th></tr></thead><tbody>
+<tr><td>What happens</td><td>Some data is permanently removed, usually detail people won't notice</td><td>Data is stored more efficiently; nothing is lost</td></tr>
+<tr><td>Can the original be rebuilt exactly?</td><td>No</td><td>Yes</td></tr>
+<tr><td>File size</td><td>Much smaller</td><td>Smaller, but less reduction</td></tr>
+<tr><td>Examples</td><td>JPEG, MP3, streamed video</td><td>PNG, ZIP, FLAC</td></tr>
+<tr><td>Use for</td><td>Photos, music and video for streaming or the web</td><td>Text, program code, spreadsheets, medical images</td></tr></tbody></table>
+<h4>Run length encoding and dictionary coding</h4>
+<p><b>Run length encoding (RLE)</b> replaces a run of the same value with the value and a count. It works well when data has long runs, such as simple graphics, and badly when values change often. Type below to see it in action.</p>
+[[anim:rle]]
+<p><b>Dictionary coding</b> finds repeated patterns (often whole words), stores each once in a dictionary, and replaces every occurrence with a short reference. The dictionary must be sent with the compressed file, so it only helps when patterns repeat a lot.</p>
+<h4>Symmetric and asymmetric encryption</h4>
+[[anim:keys]]
+<table class="nt"><thead><tr><th></th><th>Symmetric</th><th>Asymmetric (public key)</th></tr></thead><tbody>
+<tr><td>Keys</td><td>One shared key encrypts and decrypts</td><td>A public key encrypts; only the matching private key decrypts</td></tr>
+<tr><td>Speed</td><td>Fast</td><td>Slower</td></tr>
+<tr><td>Main problem</td><td>The key has to be shared securely first (the key exchange problem)</td><td>Slower, so often used just to share a symmetric key safely</td></tr></tbody></table>
+<p><b>Digital signatures:</b> the sender hashes the message and encrypts the hash with their <b>private</b> key. Anyone can decrypt it with the sender's <b>public</b> key and compare it with their own hash of the message. A match proves who sent it and that it hasn't been changed.</p>
+<h4>Hashing</h4>
+<ul><li>A hash function turns any input into a fixed-length value. It is one way: you cannot work back to the input.</li>
+<li><b>Passwords</b> are stored as hashes. At login, the typed password is hashed and compared with the stored hash, so a stolen database doesn't reveal the passwords.</li>
+<li><b>Integrity checks:</b> a hash of a download lets you check the file hasn't been changed or corrupted.</li>
+<li><b>Hash tables:</b> hashing a key gives the index where the data is stored, so it can be found almost instantly (see 1.4.2).</li>
+<li>A good hash function is quick to calculate and rarely gives the same output for two inputs (a collision).</li></ul>`,
+"1-3-2":`<p>A database is a structured, persistent store of data. Relational databases split data into linked tables to avoid storing the same thing twice. Expect questions on keys, normalisation, SQL and keeping data safe when many people use it at once.</p>
+<h4>Flat file and relational databases</h4>
+<p>A <b>flat file</b> database is one table. It's simple, but data gets repeated (redundancy), which wastes space and leads to inconsistencies when one copy is updated and another isn't. A <b>relational</b> database stores each entity in its own table and links them using keys.</p>
+<h4>Keys</h4>
+<ul><li><b>Primary key:</b> a field that uniquely identifies each record, such as StudentID.</li>
+<li><b>Composite key:</b> a primary key made from two or more fields together.</li>
+<li><b>Foreign key:</b> a primary key from one table stored in another, to link them.</li>
+<li><b>Secondary key:</b> a field indexed so it can be searched quickly, such as Surname.</li></ul>
+<h4>Relationships</h4>
+<p>Entity relationship diagrams show one-to-one, one-to-many and many-to-many relationships. A <b>many-to-many</b> relationship (students and courses) can't be built directly: add a <b>link table</b> (Enrolment) holding both primary keys, giving two one-to-many relationships.</p>
+<h4>Normalisation</h4>
+<table class="nt"><thead><tr><th>Form</th><th>Rule</th></tr></thead><tbody>
+<tr><td>First normal form (1NF)</td><td>No repeating groups or columns; every field holds a single (atomic) value; there is a primary key.</td></tr>
+<tr><td>Second normal form (2NF)</td><td>In 1NF, and no partial dependencies: every non-key field depends on the whole of a composite key, not just part of it.</td></tr>
+<tr><td>Third normal form (3NF)</td><td>In 2NF, and no transitive dependencies: non-key fields depend only on the key, not on another non-key field. "The key, the whole key and nothing but the key."</td></tr></tbody></table>
+<p class="eg">Example: Order(OrderID, CustomerID, CustomerName, ...). CustomerName depends on CustomerID, not on OrderID, so it's a transitive dependency. Move it into a Customer table to reach 3NF.</p>
+<h4>SQL</h4>
+<pre>SELECT Name, Year FROM Student
+WHERE Year = 12 AND Tutor = 'HKS'
+ORDER BY Name ASC;
+
+SELECT Student.Name, Course.Title
+FROM Student
+JOIN Enrolment ON Student.StudentID = Enrolment.StudentID
+JOIN Course ON Course.CourseID = Enrolment.CourseID;
+
+INSERT INTO Student (StudentID, Name, Year) VALUES (105, 'Amira', 12);
+UPDATE Student SET Year = 13 WHERE StudentID = 105;
+DELETE FROM Student WHERE StudentID = 105;
+DROP TABLE Student;</pre>
+<p>Also know wildcards with LIKE ('A%' starts with A) and that DELETE removes rows while DROP removes the whole table.</p>
+<h4>Integrity and transactions</h4>
+<ul><li><b>Referential integrity:</b> every foreign key must match an existing record; you can't delete a customer who still has orders.</li>
+<li><b>Transaction processing:</b> a transaction is a group of operations treated as one unit, such as moving money between accounts.</li>
+<li><b>ACID:</b> <b>A</b>tomicity (all of it happens or none), <b>C</b>onsistency (rules are never broken), <b>I</b>solation (transactions don't interfere), <b>D</b>urability (once committed, it survives a crash).</li>
+<li><b>Record locking:</b> a record being updated is locked so no one else can change it at the same time, preventing lost updates. It can cause <b>deadlock</b> when two transactions each wait for the other's locked record.</li>
+<li><b>Redundancy:</b> copies of the data on other servers or sites mean the system keeps working if one fails.</li></ul>
+<h4>Capturing and exchanging data</h4>
+<p>Data can be captured by forms, OCR, OMR, barcodes, sensors and RFID. It can be exchanged between systems using formats such as CSV, JSON and XML, or through EDI (electronic data interchange).</p>`,
+"1-3-3":`<p>A network connects computers so they can share data and resources. The Internet works because every device follows the same layered set of protocols.</p>
+<h4>Protocols and layering</h4>
+<p>A protocol is a set of rules for communication: format, timing and error handling. Networking is split into layers so each layer only deals with its own job, and one layer can be changed without affecting the rest. Different manufacturers' hardware works together because it follows the same standards.</p>
+<table class="nt"><thead><tr><th>TCP/IP layer</th><th>Job</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Application</td><td>Provides network services to applications and decides the format of the data</td><td>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS</td></tr>
+<tr><td>Transport</td><td>Sets up the connection between ports; splits data into numbered packets; checks they all arrive and requests resends</td><td>TCP, UDP</td></tr>
+<tr><td>Network (Internet)</td><td>Adds source and destination IP addresses; routes packets between networks</td><td>IP</td></tr>
+<tr><td>Link</td><td>Moves frames across the physical connection between two nodes using MAC addresses</td><td>Ethernet, Wi-Fi</td></tr></tbody></table>
+<h4>Packet switching and circuit switching</h4>
+[[anim:packets]]
+<table class="nt"><thead><tr><th></th><th>Packet switching</th><th>Circuit switching</th></tr></thead><tbody>
+<tr><td>Route</td><td>Each packet routed separately; may take different paths</td><td>One dedicated path for the whole connection</td></tr>
+<tr><td>Use of lines</td><td>Lines are shared, so efficient</td><td>Path is reserved even when silent</td></tr>
+<tr><td>Arrival</td><td>Packets may arrive out of order and are reassembled</td><td>Data arrives in order</td></tr>
+<tr><td>If a route fails</td><td>Packets go another way</td><td>The connection is lost</td></tr>
+<tr><td>Used for</td><td>The Internet</td><td>Traditional phone calls</td></tr></tbody></table>
+<h4>DNS</h4>
+<p>The Domain Name System converts a domain name, like ocr.org.uk, into an IP address. The computer asks its local DNS server; if that doesn't know, the request goes up a hierarchy (root servers, then the top-level domain server for .uk, then the authoritative server for the domain). The answer is cached to speed up the next request.</p>
+<h4>LANs, WANs and hardware</h4>
+<ul><li><b>LAN:</b> a small area, such as a school, using hardware the organisation owns.</li>
+<li><b>WAN:</b> a large area, connecting LANs using leased lines or third-party infrastructure; the Internet is the biggest WAN.</li>
+<li><b>NIC:</b> lets a device connect to a network; has a unique MAC address. <b>Switch:</b> forwards frames to the right device within a LAN using MAC addresses. <b>Router:</b> forwards packets between networks using IP addresses. <b>WAP:</b> lets wireless devices join a wired network. <b>Gateway:</b> connects networks that use different protocols.</li></ul>
+<h4>Client-server and peer-to-peer</h4>
+<table class="nt"><thead><tr><th></th><th>Client-server</th><th>Peer-to-peer</th></tr></thead><tbody>
+<tr><td>Structure</td><td>Central servers provide services to clients</td><td>All computers are equal and share with each other</td></tr>
+<tr><td>Advantages</td><td>Central backups, security and updates; easier to manage</td><td>Cheap; no single point of failure; load is shared</td></tr>
+<tr><td>Disadvantages</td><td>Expensive; server is a single point of failure</td><td>Hard to manage, back up and secure; files may be unreliable</td></tr></tbody></table>
+<h4>Network security</h4>
+<ul><li><b>Firewall:</b> checks incoming and outgoing packets against rules (allowed IP addresses, ports and protocols) and blocks the rest.</li>
+<li><b>Proxy server:</b> sits between users and the Internet; requests go through it, hiding users' IP addresses, filtering content and caching popular pages.</li>
+<li><b>Encryption:</b> makes intercepted data unreadable.</li>
+<li><b>Threats</b> include malware (viruses, worms, trojans), phishing, hacking, denial of service attacks, SQL injection and interception.</li></ul>`,
+"1-3-4":`<p>Web pages are built from three technologies that each do one job: HTML for structure, CSS for appearance and JavaScript for behaviour. Behind the scenes, search engines index pages and rank them.</p>
+<h4>HTML</h4>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Revision&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id="title"&gt;Computer Science&lt;/h1&gt;
+  &lt;p class="intro"&gt;Welcome to the site.&lt;/p&gt;
+  &lt;img src="cpu.png" alt="A processor"&gt;
+  &lt;a href="https://www.ocr.org.uk"&gt;OCR website&lt;/a&gt;
+  &lt;ul&gt;&lt;li&gt;Item one&lt;/li&gt;&lt;li&gt;Item two&lt;/li&gt;&lt;/ul&gt;
+  &lt;form&gt;&lt;input type="text" id="age"&gt;&lt;input type="submit"&gt;&lt;/form&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Tags on the OCR list: html, link, head, title, body, h1 to h3, img, a, div, form, input, p, li, ol, ul, script.</p>
+<h4>CSS</h4>
+<pre>h1 { color: navy; font-size: 32px; }      /* every h1 */
+.intro { background-color: #eeeeee; }     /* class="intro" */
+#title { border: 2px solid red; }         /* id="title" */
+div { width: 300px; height: 100px; font-family: Arial; }</pre>
+<p>CSS can be inline (a style attribute), internal (a &lt;style&gt; block) or external (a .css file linked in the head). External stylesheets keep the look the same across every page and only need changing in one place.</p>
+<h4>JavaScript</h4>
+<pre>function checkAge() {
+  let age = Number(document.getElementById("age").value);
+  if (age &lt; 16) {
+    document.getElementById("msg").innerHTML = "Too young";
+  } else {
+    document.getElementById("msg").innerHTML = "OK";
+  }
+}
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(i * i);
+}</pre>
+<p>JavaScript runs in the browser. It can change page content (innerHTML), respond to events, and validate form data before it is sent.</p>
+<h4>Search engine indexing and PageRank</h4>
+<ul><li><b>Crawlers</b> (spiders) follow links from page to page, collecting content.</li>
+<li>The <b>index</b> records each word and the pages it appears on, so searches are fast.</li>
+<li><b>PageRank</b> ranks a page by how many pages link to it and how important those pages are. A link from a page with few outbound links is worth more.</li></ul>
+<pre>PR(A) = (1 − d) + d × ( PR(T1)/C(T1) + ... + PR(Tn)/C(Tn) )
+
+d     = damping factor, usually 0.85
+T1..n = pages that link to A
+C(T)  = number of outbound links on page T</pre>
+<p class="eg">Example: B (PR 1, 2 links out) and C (PR 0.5, 1 link out) both link to A. PR(A) = 0.15 + 0.85 × (1/2 + 0.5/1) = 0.15 + 0.85 = 1.0</p>
+<h4>Client-side and server-side processing</h4>
+<table class="nt"><thead><tr><th></th><th>Client-side</th><th>Server-side</th></tr></thead><tbody>
+<tr><td>Runs on</td><td>The user's browser (JavaScript)</td><td>The web server (e.g. PHP, Python)</td></tr>
+<tr><td>Good for</td><td>Instant feedback, animations, checking a form before sending</td><td>Database queries, logins, payments, anything secure</td></tr>
+<tr><td>Advantages</td><td>Less load on the server; less data sent; fast</td><td>Code is hidden; can't be bypassed; works whatever the browser</td></tr>
+<tr><td>Disadvantages</td><td>Code is visible and can be switched off or changed</td><td>Adds server load; needs a round trip</td></tr></tbody></table>
+<p>Always validate on the server too: client-side checks make the page friendlier, server-side checks keep it secure (for example against SQL injection).</p>`
+});
+Object.assign(NOTES,{
+"1-4-1":`<p>Everything a computer stores is binary. This topic is about how different kinds of data, including negative numbers, fractions and text, are represented in bits, and how to do arithmetic on them.</p>
+<h4>Primitive data types</h4>
+<p>Integer (whole numbers), real or float (numbers with a fractional part), character (a single symbol), string (a sequence of characters) and Boolean (True or False).</p>
+<h4>Binary, two's complement and hex</h4>
+<p>Click the bits to flip them. Switch between unsigned, sign and magnitude, and two's complement to see how the same 8 bits mean different numbers.</p>
+[[anim:binary]]
+<ul><li><b>Unsigned:</b> place values 128, 64, 32, 16, 8, 4, 2, 1. 8 bits store 0 to 255.</li>
+<li><b>Sign and magnitude:</b> the most significant bit (MSB) is the sign (1 = negative), the other 7 bits are the size. Range −127 to +127, and there are two zeros, which makes arithmetic awkward.</li>
+<li><b>Two's complement:</b> the MSB has a negative place value (−128). Range −128 to +127. To make a number negative, flip every bit and add 1. Subtraction becomes adding the negative, so the same adder circuit does both.</li>
+<li><b>Hexadecimal:</b> base 16 (0 to 9 then A to F). Each hex digit is exactly 4 bits, so it's a short, readable way to write binary, used for colour codes, MAC addresses and memory addresses.</li></ul>
+<h4>Binary arithmetic</h4>
+<ul><li><b>Addition:</b> 0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1. A carry out of the top bit means <b>overflow</b>: the answer is too big for the bits available.</li>
+<li><b>Subtraction:</b> convert the number being subtracted to two's complement and add, ignoring the final carry out.</li>
+<li><b>Shifts:</b> a logical shift left by n multiplies by 2<sup>n</sup>; shift right divides by 2<sup>n</sup> (bits shifted out are lost).</li></ul>
+<h4>Floating point</h4>
+<p>A floating point number is stored as a <b>mantissa</b> and an <b>exponent</b>, both usually in two's complement: value = mantissa × 2<sup>exponent</sup>. The binary point starts after the first bit of the mantissa, and the exponent says how far to move it (right if positive, left if negative).</p>
+<p class="eg">Example: mantissa 0.1101000, exponent 0011 (3). Move the point 3 places right: 0110.1000 = 6.5</p>
+<ul><li><b>Normalised</b> numbers make best use of the mantissa: positive numbers start 0.1, negative numbers start 1.0. To normalise, shift the mantissa until it starts that way and adjust the exponent by the same amount in the opposite direction.</li>
+<li>More mantissa bits give more <b>precision</b>; more exponent bits give more <b>range</b>.</li>
+<li>To add or subtract: make the exponents the same, add or subtract the mantissas, then normalise the result.</li></ul>
+<h4>Bitwise operations and masks</h4>
+<table class="nt"><thead><tr><th>Operation</th><th>Use</th><th>Example</th></tr></thead><tbody>
+<tr><td>AND</td><td>Clear bits (keep only the bits where the mask is 1)</td><td>1011 0110 AND 0000 1111 = 0000 0110</td></tr>
+<tr><td>OR</td><td>Set bits to 1</td><td>1011 0110 OR 0000 1111 = 1011 1111</td></tr>
+<tr><td>XOR</td><td>Toggle (flip) bits</td><td>1011 0110 XOR 0000 1111 = 1011 1001</td></tr></tbody></table>
+<h4>Character sets</h4>
+<p>A character set gives each character a binary code. <b>ASCII</b> uses 7 bits (128 characters), extended to 8 bits (256), which is enough for English but not other languages. <b>Unicode</b> uses up to 32 bits, so it can represent every writing system, symbols and emoji; the first 128 codes match ASCII. Files are larger, but text displays correctly worldwide.</p>`,
+"1-4-2":`<p>A data structure is a way of organising data so it can be used efficiently. Choose the structure that fits how the data will be added, removed and searched.</p>
+<h4>Arrays, records, tuples and lists</h4>
+<ul><li><b>Array:</b> a fixed number of items of the same type, accessed by index. Can be 1D, 2D (a grid, e.g. board[row][col]) or 3D. Static.</li>
+<li><b>Record:</b> a group of related fields of different types about one thing, such as a student's name, age and form.</li>
+<li><b>Tuple:</b> an ordered set of values that can't be changed once created (immutable).</li>
+<li><b>List:</b> an ordered collection that can grow and shrink and may hold mixed types. Dynamic.</li></ul>
+<h4>Stacks and queues</h4>
+[[anim:stackq]]
+<table class="nt"><thead><tr><th></th><th>Stack</th><th>Queue</th></tr></thead><tbody>
+<tr><td>Order</td><td>Last in, first out (LIFO)</td><td>First in, first out (FIFO)</td></tr>
+<tr><td>Pointers</td><td>Top</td><td>Front and rear</td></tr>
+<tr><td>Operations</td><td>push, pop, peek, isEmpty, isFull</td><td>enqueue, dequeue, isEmpty, isFull</td></tr>
+<tr><td>Uses</td><td>Undo, the call stack, interrupts, backtracking, reversing</td><td>Print queues, keyboard buffers, scheduling, breadth-first search</td></tr></tbody></table>
+<p>A <b>circular queue</b> reuses the space at the front: when the rear pointer reaches the end of the array it wraps to index 0 if that slot is free. Errors to check for: pushing to a full stack (<b>overflow</b>) and popping from an empty one (<b>underflow</b>).</p>
+<h4>Linked lists</h4>
+<p>Each node holds data and a pointer to the next node. A start pointer shows the first node; the last node's pointer is null. To insert, find the right position, point the new node at the next node, then point the previous node (or the start pointer) at the new node. To delete, point the previous node past the removed one. No data has to be moved, only pointers.</p>
+<h4>Graphs</h4>
+<ul><li>A graph is a set of nodes (vertices) joined by edges. Edges can be <b>directed</b> (one way) and <b>weighted</b> (with a cost such as distance).</li>
+<li><b>Adjacency matrix:</b> a grid showing which nodes connect. Fast to check an edge, but wastes memory for sparse graphs.</li>
+<li><b>Adjacency list:</b> each node lists its neighbours. Saves memory for sparse graphs; slower to check one edge.</li>
+<li><b>Depth-first traversal</b> goes as far as possible down one path before backtracking (uses a stack). <b>Breadth-first</b> visits all neighbours first, then their neighbours (uses a queue).</li></ul>
+<h4>Trees and binary search trees</h4>
+<p>A tree is a connected graph with no cycles and a root. In a <b>binary search tree</b>, every node has up to two children: smaller values go left, larger go right. Add some numbers and try each traversal.</p>
+[[anim:bst]]
+<ul><li><b>Pre-order:</b> node, left, right. Useful for copying a tree.</li>
+<li><b>In-order:</b> left, node, right. Outputs a BST in sorted order.</li>
+<li><b>Post-order:</b> left, right, node. Useful for deleting a tree, or evaluating an expression tree.</li></ul>
+<h4>Hash tables</h4>
+<p>A hash function turns a key into an array index, so an item can be stored and found in close to constant time, without searching. Two keys giving the same index is a <b>collision</b>. Fixes: <b>linear probing</b> (use the next free slot) or <b>chaining</b> (each slot holds a linked list). A good hash table is not too full and uses a hash function that spreads keys evenly.</p>`,
+"1-4-3":`<p>Boolean algebra describes logic circuits with expressions, so circuits can be designed, checked and simplified on paper before anything is built.</p>
+<h4>Logic gates</h4>
+<p>Choose a gate, then click the inputs to switch them on and off. The truth table highlights the row you're on.</p>
+[[anim:gates]]
+<table class="nt"><thead><tr><th>Gate</th><th>Symbol in expressions</th><th>Output is 1 when</th></tr></thead><tbody>
+<tr><td>AND</td><td>A ∧ B</td><td>Both inputs are 1</td></tr>
+<tr><td>OR</td><td>A ∨ B</td><td>At least one input is 1</td></tr>
+<tr><td>NOT</td><td>¬A</td><td>The input is 0</td></tr>
+<tr><td>XOR</td><td>A ⊻ B</td><td>The inputs are different</td></tr></tbody></table>
+<h4>Laws for simplifying</h4>
+<table class="nt"><thead><tr><th>Law</th><th>Rule</th></tr></thead><tbody>
+<tr><td>De Morgan's</td><td>¬(A ∧ B) ≡ ¬A ∨ ¬B &nbsp;&nbsp; ¬(A ∨ B) ≡ ¬A ∧ ¬B &nbsp;(break the line, change the sign)</td></tr>
+<tr><td>Double negation</td><td>¬¬A ≡ A</td></tr>
+<tr><td>Distribution</td><td>A ∧ (B ∨ C) ≡ (A ∧ B) ∨ (A ∧ C) &nbsp;&nbsp; A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)</td></tr>
+<tr><td>Association</td><td>(A ∧ B) ∧ C ≡ A ∧ (B ∧ C), and the same for ∨</td></tr>
+<tr><td>Commutation</td><td>A ∧ B ≡ B ∧ A, and A ∨ B ≡ B ∨ A</td></tr>
+<tr><td>Absorption</td><td>A ∨ (A ∧ B) ≡ A &nbsp;&nbsp; A ∧ (A ∨ B) ≡ A</td></tr>
+<tr><td>Complement and identity</td><td>A ∨ ¬A ≡ 1, A ∧ ¬A ≡ 0, A ∧ 1 ≡ A, A ∨ 0 ≡ A, A ∨ 1 ≡ 1, A ∧ 0 ≡ 0</td></tr></tbody></table>
+<p class="eg">Example: (A ∧ B) ∨ (A ∧ ¬B) = A ∧ (B ∨ ¬B) by distribution = A ∧ 1 by complement = A by identity.</p>
+<h4>Karnaugh maps</h4>
+<ol><li>Draw the grid with rows and columns in Gray code order (00, 01, 11, 10), so neighbouring cells differ by one bit.</li>
+<li>Fill in the 1s from the truth table.</li>
+<li>Group the 1s in rectangles of 1, 2, 4 or 8. Make groups as large as possible and use as few as possible. Groups may overlap and may wrap around the edges.</li>
+<li>For each group, write the variables that stay the same across it. Join the group terms with ∨.</li></ol>
+<h4>Adders and flip-flops</h4>
+<ul><li><b>Half adder:</b> adds two bits. Sum = A ⊻ B, Carry = A ∧ B (try it in the simulator above).</li>
+<li><b>Full adder:</b> adds two bits plus a carry in, giving Sum and Carry out. Built from two half adders and an OR gate. Full adders chained together add multi-bit numbers, each passing its carry to the next.</li>
+<li><b>D-type flip-flop:</b> stores one bit. It has a data input D and a clock input. On each rising edge of the clock, the output Q takes the value of D and holds it until the next rising edge. Flip-flops are the building blocks of registers and memory.</li></ul>`,
+"1-5-1":`<p>Four Acts are named in the specification. For each, know what it is for, the main things it makes illegal or requires, and how to apply it to a scenario.</p>
+<h4>Data Protection Act 2018</h4>
+<p>The UK's version of GDPR. It controls how organisations (data controllers) collect and use personal data about living people (data subjects). Personal data must be:</p>
+<ol><li>Used lawfully, fairly and transparently</li><li>Collected for specified, explicit purposes and not used for others</li><li>Adequate, relevant and limited to what is needed</li><li>Accurate and kept up to date</li><li>Kept no longer than necessary</li><li>Kept secure against loss, damage and unauthorised access</li></ol>
+<p>People have the right to be informed, to see their data (a subject access request), to have errors corrected, to have data erased in some cases, and to object to processing. Organisations are accountable and can be fined heavily.</p>
+<h4>Computer Misuse Act 1990</h4>
+<table class="nt"><thead><tr><th>Offence</th><th>Example</th></tr></thead><tbody>
+<tr><td>1. Unauthorised access to computer material</td><td>Guessing a teacher's password to look at the mark book</td></tr>
+<tr><td>2. Unauthorised access with intent to commit or facilitate further offences</td><td>Hacking a bank's system in order to steal money</td></tr>
+<tr><td>3. Unauthorised acts with intent to impair the operation of a computer</td><td>Writing or spreading malware, or deleting files on a system you broke into</td></tr></tbody></table>
+<h4>Copyright, Designs and Patents Act 1988</h4>
+<p>Protects original work, including software, music, images, films and written content, from being copied, shared, adapted or sold without the owner's permission. Software piracy, sharing paid apps, and using images from the web without a licence are covered. Licences (including open source licences) say what users are allowed to do.</p>
+<h4>Regulation of Investigatory Powers Act 2000</h4>
+<p>Gives certain public bodies (such as the police and security services) powers to intercept communications and carry out surveillance, for reasons such as national security and preventing serious crime. It can require ISPs to provide access to communications and people to hand over encryption keys. It is controversial because of the balance between security and privacy.</p>
+<p class="eg">Exam tip: name the Act and the specific part, then explain why it applies to the scenario. "Under the Computer Misuse Act, this is unauthorised access with intent to commit a further offence, because she logged in without permission in order to change her grades."</p>`,
+"1-5-2":`<p>These questions are usually long-answer (9 or 12 marks). There is no single right answer: marks come from knowing the issues, applying them to the scenario, and reaching a justified conclusion.</p>
+<h4>The issues in the specification</h4>
+<table class="nt"><thead><tr><th>Issue</th><th>Benefits</th><th>Concerns</th></tr></thead><tbody>
+<tr><td>Computers in the workforce</td><td>Automation is fast, accurate, works 24/7; new jobs in IT and maintenance</td><td>Job losses in manual and routine work; need for retraining; wealth concentrated</td></tr>
+<tr><td>Automated decision making</td><td>Fast, consistent decisions (credit checks, stock trading)</td><td>Bias from training data; hard to challenge; who is responsible when it is wrong?</td></tr>
+<tr><td>Artificial intelligence</td><td>Medical diagnosis, self-driving cars, translation, personal assistants</td><td>Accountability, safety, bias, transparency of decisions, effect on jobs</td></tr>
+<tr><td>Environmental effects</td><td>Less travel and paper; smart energy systems</td><td>Energy used by data centres; e-waste with toxic materials; mining rare metals</td></tr>
+<tr><td>Censorship and the Internet</td><td>Protecting people from harmful or illegal content</td><td>Restricting free speech and access to information; who decides?</td></tr>
+<tr><td>Monitoring behaviour</td><td>Preventing crime and fraud; workplace safety</td><td>Invasion of privacy; trust; misuse of data</td></tr>
+<tr><td>Analysing personal information</td><td>Personalised services, targeted health care, better products</td><td>Profiling, targeted manipulation, data breaches</td></tr>
+<tr><td>Piracy and offensive communications</td><td>Easy sharing and communication</td><td>Lost income for creators; cyberbullying and trolling; anonymity</td></tr>
+<tr><td>Layout, colour and character sets</td><td>Designing for different cultures and accessibility widens your audience</td><td>Colours and symbols mean different things in different cultures; right-to-left languages; users with impairments</td></tr></tbody></table>
+<h4>Writing a top-band answer</h4>
+<ol><li>Make several points on <b>both sides</b>, using the right technical terms.</li>
+<li><b>Apply</b> every point to the scenario in the question, not just to computing in general.</li>
+<li>Develop each point: say <b>why</b> it matters and <b>who</b> it affects.</li>
+<li>Finish with a <b>justified conclusion</b> that weighs the points and answers the question.</li></ol>
+<p class="eg">Plan for "Discuss the impact of self-driving taxis": fewer crashes from human error; access for people who can't drive; job losses for drivers; responsibility after a crash; hacking risk; ethical choices in unavoidable accidents; conclusion weighing safety gains against jobs and accountability.</p>`
+});
+const EXT={
+"1-1-1":`<h5>Why cache works: locality</h5><p>Cache helps because programs are predictable. <b>Temporal locality:</b> something used recently is likely to be used again soon (a loop counter). <b>Spatial locality:</b> data next to something just used is likely to be needed next (the next item in an array). So when the CPU fetches one value, it brings a whole block, called a cache line, into cache.</p>
+<h5>Beyond simple pipelining</h5><p>Modern CPUs are <b>superscalar</b>: they have several execution units and can finish more than one instruction per clock tick. They also use <b>branch prediction</b>, guessing which way a branch will go so the pipeline rarely needs flushing, and <b>out-of-order execution</b>, running later instructions early if their data is ready.</p>
+<h5>The clock speed wall</h5><p>Clock speeds rose quickly until the mid-2000s and then stalled at around 3 to 5 GHz, because faster switching produces too much heat. That is why manufacturers turned to more cores and bigger caches instead. Look up "Dennard scaling" and "Moore's law" to see why.</p>`,
+"1-1-2":`<h5>Amdahl's law</h5><p>How much faster can more cores make a program? If a fraction P of the program can run in parallel on N cores, the best possible speed-up is:</p><pre>speed-up = 1 / ( (1 − P) + P / N )</pre><p class="eg">If 90% can run in parallel (P = 0.9), 8 cores give 1 / (0.1 + 0.9/8) = 4.7 times faster, not 8. Even with a million cores, it can never be more than 10 times faster, because the 10% that must run in sequence always takes the same time.</p>
+<h5>RISC goes mainstream</h5><p>RISC used to mean phones and embedded devices. Apple's M-series laptops, many servers, and most of the world's supercomputers now use ARM or other RISC designs, because they get more performance per watt.</p>
+<h5>More co-processors</h5><p>Phones and laptops now include <b>NPUs</b> (neural processing units) for AI tasks, and Google designs <b>TPUs</b> for training large models. Like GPUs, they are built to do one kind of maths in massive parallel.</p>`,
+"1-1-3":`<h5>Inside an SSD</h5><p>Flash memory stores bits as electrical charge trapped in floating-gate transistors. Data can't be overwritten in place: a whole block must be erased first, and each block wears out after a few thousand erase cycles. The SSD's controller uses <b>wear levelling</b> to spread writes evenly, so no block dies early.</p>
+<h5>RAID</h5><p>Servers often combine several drives into a RAID array. RAID 0 splits data across drives for speed; RAID 1 mirrors it on two drives so one can fail without losing anything; RAID 5 adds parity so any single drive can fail. RAID is about availability; it is not a backup.</p>
+<h5>The future of storage</h5><p>Researchers have stored data in synthetic DNA (huge density, lasting thousands of years) and in glass using lasers (Microsoft's Project Silica). Think about why archives care more about lifespan than speed.</p>`,
+"1-2-1":`<h5>Kernel mode and user mode</h5><p>The processor runs the OS kernel in a privileged <b>kernel mode</b> that can access all hardware and memory. Applications run in <b>user mode</b>, and must ask the kernel (a <b>system call</b>) to read a file or use a device. This stops a crashing or malicious app from taking over the machine.</p>
+<h5>Deadlock</h5><p>Two processes can each hold a resource the other needs and wait forever. Deadlock needs four conditions at once: mutual exclusion, hold and wait, no pre-emption, and circular wait. Operating systems prevent or detect it by breaking one of these. This links to record locking in 1.3.2.</p>
+<h5>Containers</h5><p>A virtual machine emulates a whole computer, including its own OS. A <b>container</b> (such as Docker) shares the host's kernel and only packages the app and its libraries, so it starts in seconds and uses far less memory. Most cloud services run on containers.</p>`,
+"1-2-2":`<h5>Just-in-time compilation</h5><p>The line between compiler and interpreter is blurred today. Java and Python first compile to <b>bytecode</b>. Java's virtual machine and the JavaScript engines in browsers then use a <b>JIT compiler</b>: they interpret code at first, spot the parts that run most often, and compile those to machine code while the program is running. You get portability and most of the speed of compiled code.</p>
+<h5>Describing a language: BNF</h5><p>Syntax analysis needs exact grammar rules. These are often written in Backus-Naur Form, for example:</p><pre>&lt;digit&gt;   ::= 0|1|2|3|4|5|6|7|8|9
+&lt;integer&gt; ::= &lt;digit&gt; | &lt;digit&gt;&lt;integer&gt;</pre><p>The second rule is recursive: an integer is one digit, or a digit followed by an integer.</p>
+<h5>Open source licences</h5><p>Open source doesn't mean "no rules". Permissive licences (MIT, Apache) let anyone reuse the code, even in closed products. Copyleft licences (GPL) require any software built on the code to be released as open source too.</p>`,
+"1-2-3":`<h5>Scrum in practice</h5><p>Most agile teams use Scrum. Work is planned in <b>sprints</b> of one to four weeks. A <b>product owner</b> decides priorities from the <b>product backlog</b>, a <b>scrum master</b> removes obstacles, and the team meets daily for a short stand-up. Each sprint ends with a working increment and a review.</p>
+<h5>DevOps and continuous integration</h5><p>Many companies release updates many times a day. Every code change is automatically built and tested (<b>continuous integration</b>) and, if it passes, released (<b>continuous delivery</b>). Testing moves from the end of the project to every few minutes.</p>
+<h5>When development goes wrong</h5><p>Research the Ariane 5 rocket (1996), which destroyed itself 37 seconds after launch because of a number conversion error in reused software, or the UK Post Office Horizon scandal. Ask: which methodology or testing practice might have prevented it?</p>`,
+"1-2-4":`<h5>Real assembly language</h5><p>LMC has 10 instructions and one register. A real ARM processor has 16 general-purpose registers and hundreds of instructions, for example:</p><pre>MOV R0, #5        ; R0 = 5
+ADD R1, R0, R2    ; R1 = R0 + R2
+CMP R1, #10
+BGT done          ; branch if greater than</pre><p>More registers means fewer slow trips to memory.</p>
+<h5>Functional programming</h5><p>Functional languages avoid changing variables and treat functions as values you can pass around. Python borrows these ideas:</p><pre>nums = [3, 8, 1, 6]
+squares = list(map(lambda x: x * x, nums))      # [9, 64, 1, 36]
+evens   = list(filter(lambda x: x % 2 == 0, nums)) # [8, 6]</pre>
+<h5>OOP design</h5><p>Professional programmers use the SOLID principles and design patterns to keep large OOP programs manageable. A good starting point is "composition over inheritance": it is often better for an object to contain another object than to inherit from it.</p>`,
+"1-3-1":`<h5>How RSA works</h5><p>RSA is the most famous asymmetric algorithm. Its security rests on one fact: multiplying two big primes is easy, but splitting the answer back into those primes is extremely hard. Real keys use primes over 300 digits long. The small example below shows the maths.</p>
+<ol><li>Choose two primes p and q. Compute <b>n = p × q</b>.</li>
+<li>Compute <b>φ = (p − 1)(q − 1)</b>.</li>
+<li>Choose <b>e</b> with no common factor with φ. The public key is (e, n).</li>
+<li>Find <b>d</b> so that (d × e) mod φ = 1. The private key is (d, n).</li>
+<li>Encrypt a number m: <b>c = m<sup>e</sup> mod n</b>. Decrypt: <b>m = c<sup>d</sup> mod n</b>.</li></ol>
+[[anim:rsa]]
+<p>An attacker knows e and n. To find d they need φ, which needs p and q, which means factorising n. For a 600-digit n, no known method can do that in any reasonable time on a normal computer. A large enough quantum computer could, which is why "post-quantum" algorithms are being introduced now.</p>
+<h5>Huffman coding</h5><p>A smarter lossless method: frequent characters get short codes and rare ones get long codes, built from a binary tree. In English text, "e" might be 3 bits while "z" is 9.</p>
+<h5>Salting passwords</h5><p>If two users choose the same password, they'd have the same hash. Attackers use pre-computed tables of common password hashes. Adding a random <b>salt</b> to each password before hashing makes every hash unique and those tables useless.</p>`,
+"1-3-2":`<h5>SQL injection</h5><p>If a website builds SQL by pasting in what the user typed, an attacker can type SQL instead of data:</p><pre>SELECT * FROM Users WHERE name = '' OR '1'='1';</pre><p>The condition is always true, so every user is returned. The fix is <b>parameterised queries</b>, where user input is always treated as data, never as code.</p>
+<h5>Indexes</h5><p>Searching a million-row table one row at a time is slow. A database index is usually a <b>B-tree</b>, a balanced tree that finds any row in a handful of steps, much like a binary search tree with many children per node.</p>
+<h5>NoSQL</h5><p>Not every database is relational. Document databases (MongoDB) store JSON-like documents, key-value stores (Redis) act like giant hash tables, and graph databases (Neo4j) store nodes and edges. They trade strict structure and ACID guarantees for speed and flexibility at huge scale.</p>`,
+"1-3-3":`<h5>The OSI model</h5><p>TCP/IP has 4 layers; the OSI reference model splits networking into 7: physical, data link, network, transport, session, presentation and application. Network engineers still describe problems by layer ("it's a layer 2 issue").</p>
+<h5>IPv4, IPv6 and NAT</h5><p>IPv4 addresses are 32 bits, giving about 4.3 billion addresses, which ran out years ago. Home routers use <b>NAT</b> so many devices share one public address. <b>IPv6</b> uses 128-bit addresses, about 3.4 × 10<sup>38</sup> of them.</p>
+<h5>The TCP handshake and HTTPS</h5><p>Before sending data, TCP sets up a connection with a three-way handshake: SYN, SYN-ACK, ACK. HTTPS then adds TLS on top: the browser checks the server's certificate, and the two use asymmetric encryption to agree a symmetric session key. This uses everything in 1.3.1 together.</p>`,
+"1-3-4":`<h5>The DOM</h5><p>When a browser loads HTML it builds the <b>Document Object Model</b>, a tree of every element. JavaScript changes the page by changing this tree, which is what document.getElementById returns a node from.</p>
+<h5>How PageRank is really calculated</h5><p>Each page's rank depends on the ranks of pages linking to it, which depend on others, so it's circular. The answer is to start every page at 1 and apply the formula again and again until the values stop changing. Mathematically this models a random surfer clicking links forever; PageRank is the share of time spent on each page.</p>
+<h5>Accessibility</h5><p>Good web pages work for everyone. The WCAG guidelines include alt text on images for screen readers, enough colour contrast, keyboard navigation and captions on video. In the UK, public sector websites must meet them by law.</p>`,
+"1-4-1":`<h5>IEEE 754</h5><p>Real computers use the IEEE 754 standard. A 64-bit "double" has 1 sign bit, an 11-bit exponent and a 52-bit mantissa. The exponent is stored with a bias rather than in two's complement, and the leading 1 of a normalised mantissa isn't stored at all, giving an extra bit of precision for free.</p>
+<h5>Why 0.1 + 0.2 isn't 0.3</h5><p>Type 0.1 + 0.2 into Python and you get 0.30000000000000004. Just as 1/3 never ends in decimal, 0.1 never ends in binary, so it's stored as the nearest value that fits. That is why money is often stored as an integer number of pence.</p>
+<h5>UTF-8</h5><p>Unicode characters are usually saved in UTF-8, a variable-length encoding: ASCII characters take 1 byte, most European and Arabic letters 2, Chinese characters 3, and emoji 4. English text stays as small as ASCII while every language still works.</p>`,
+"1-4-2":`<h5>Big O of data structures</h5><table class="nt"><thead><tr><th>Structure</th><th>Search</th><th>Insert</th></tr></thead><tbody><tr><td>Unsorted array or list</td><td>O(n)</td><td>O(1) at the end</td></tr><tr><td>Sorted array</td><td>O(log n) binary search</td><td>O(n), items must shift</td></tr><tr><td>Balanced BST</td><td>O(log n)</td><td>O(log n)</td></tr><tr><td>Hash table</td><td>O(1) on average</td><td>O(1) on average</td></tr></tbody></table>
+<h5>Balanced trees</h5><p>Insert 1, 2, 3, 4, 5 into a BST in that order and you get a straight line, so searching is as slow as a list. Self-balancing trees such as AVL and red-black trees rotate nodes after each insert to keep the height around log n.</p>
+<h5>Heaps and priority queues</h5><p>A priority queue always removes the highest-priority item, not the oldest. It is usually built as a <b>heap</b>, a tree where every parent is larger than its children. Dijkstra's algorithm (component 2) uses one.</p>`,
+"1-4-3":`<h5>NAND can build anything</h5><p>NAND (NOT AND) is <b>universal</b>: every other gate can be built from NAND gates alone. NOT A = A NAND A. A AND B = NOT (A NAND B). Chip makers often build everything from NAND because one gate type is cheaper to manufacture.</p>
+<h5>From gates to a CPU</h5><p>Chain 8 full adders and you have an 8-bit adder. Add logic to choose between add, subtract, AND and OR, and you have an ALU. Flip-flops give registers, and more logic decoding opcodes gives a control unit. Try the free online course "From NAND to Tetris" to build a whole computer from NAND gates.</p>
+<h5>Beyond Karnaugh maps</h5><p>K-maps are impractical beyond 4 or 5 variables. Chip design software uses algorithms such as Quine-McCluskey and Espresso to simplify expressions with hundreds of inputs.</p>`,
+"1-5-1":`<h5>Newer laws</h5><ul><li>The <b>Online Safety Act 2023</b> puts duties on social media and search companies to protect users, especially children, from illegal and harmful content, enforced by Ofcom.</li><li>The <b>EU AI Act</b> sorts AI systems by risk and bans some uses outright. It applies to UK companies that sell into the EU.</li></ul>
+<h5>Real cases to research</h5><ul><li><b>TalkTalk (2015):</b> a data breach exposed customer details; the Information Commissioner's Office fined the company £400,000 for failing to protect data.</li><li><b>Gary McKinnon:</b> a UK hacker who accessed US military computers in 2001–02 and fought extradition for ten years.</li></ul><p>For each, ask: which Act, which section, and what should the organisation or person have done differently?</p>`,
+"1-5-2":`<h5>Algorithms making decisions</h5><ul><li>In <b>2020</b>, exams were cancelled and an algorithm was used to adjust A level grades in England. Many students, often at larger state schools, were downgraded, and after protests the results were replaced with teacher-assessed grades.</li><li>In <b>2018</b>, Amazon was reported to have scrapped an AI recruiting tool after finding it marked down CVs that mentioned women's activities, because it had learned from past hiring data.</li></ul>
+<h5>Machines and moral choices</h5><p>MIT's Moral Machine project asked millions of people worldwide how a self-driving car should act in an unavoidable crash. Answers varied between cultures. Who should decide what a car is programmed to do?</p>
+<h5>Right to repair and e-waste</h5><p>Many devices are hard to repair (glued batteries, parts paired to one phone). Right-to-repair laws in the UK and EU now require some manufacturers to supply parts and manuals. Consider how design choices affect e-waste.</p>`
+};
+const ANIM={
+fde(el){
+ const mem=["LDA 5","ADD 6","STA 7","HLT","","12","30","0"];
+ const steps=[];let R={PC:0,MAR:"",MDR:"",CIR:"",ACC:0},M=mem.slice();
+ const snap=(txt,hl,bus)=>steps.push({R:{...R},M:M.slice(),txt,hl,bus});
+ snap("Ready. The program is in memory and the PC holds 0, the address of the first instruction.",[],"");
+ for(let n=0;n<4;n++){
+  R.MAR=R.PC;snap(`Fetch: the PC (${R.PC}) is copied into the MAR.`,["PC","MAR"],"");
+  R.PC++;snap(`Fetch: the PC is incremented to ${R.PC}, ready for the next instruction.`,["PC"],"");
+  R.MDR=M[R.MAR];snap(`Fetch: address ${R.MAR} goes along the address bus with a read signal; the instruction "${R.MDR}" comes back along the data bus into the MDR.`,["MAR","MDR","m"+R.MAR],"addr data ctrl");
+  R.CIR=R.MDR;snap(`Fetch: the MDR is copied into the CIR.`,["MDR","CIR"],"");
+  const [op,a]=R.CIR.split(" ");snap(`Decode: the Control Unit splits "${R.CIR}" into opcode ${op}${a?` and operand ${a}`:""}.`,["CIR","CU"],"");
+  if(op==="HLT"){snap("Execute: HLT stops the program. ACC holds 42, and memory location 7 holds the answer 42.",["CU"],"");break}
+  R.MAR=+a;snap(`Execute: the operand ${a} is copied into the MAR.`,["CIR","MAR"],"");
+  if(op==="STA"){R.MDR=R.ACC;snap(`Execute: the ACC (${R.ACC}) is copied into the MDR.`,["ACC","MDR"],"");M[+a]=String(R.MDR);snap(`Execute: the MDR is written to address ${a} using the data bus and a write signal.`,["MDR","m"+a],"addr data ctrl");}
+  else{R.MDR=M[+a];snap(`Execute: the value at address ${a} (${R.MDR}) is read into the MDR.`,["MAR","MDR","m"+a],"addr data ctrl");
+   if(op==="LDA"){R.ACC=+R.MDR;snap(`Execute: the MDR is copied into the ACC, which now holds ${R.ACC}.`,["MDR","ACC"],"")}
+   else{R.ACC+=+R.MDR;snap(`Execute: the ALU adds the MDR to the ACC: the ACC now holds ${R.ACC}.`,["MDR","ALU","ACC"],"")}}
+ }
+ let i=0,timer=null;
+ el.innerHTML=`<div class="an"><div class="fde"><div class="cpu"><b class="lab">CPU</b><div class="regs">${["PC","MAR","MDR","CIR","ACC"].map(r=>`<div class="reg" data-k="${r}"><span>${r}</span><output></output></div>`).join("")}<div class="reg unit" data-k="CU"><span>Control Unit</span></div><div class="reg unit" data-k="ALU"><span>ALU</span></div></div></div>
+ <div class="buses"><div data-b="addr">Address bus →</div><div data-b="data">← Data bus →</div><div data-b="ctrl">← Control bus →</div></div>
+ <div class="ram"><b class="lab">RAM</b>${mem.map((m,j)=>`<div class="cell" data-k="m${j}"><span>${j}</span><output></output></div>`).join("")}</div></div>
+ <p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next step</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const draw=()=>{const s=steps[i];
+  el.querySelectorAll(".reg[data-k]").forEach(r=>{const k=r.dataset.k;const o=r.querySelector("output");if(o)o.textContent=s.R[k]===""?"–":s.R[k];r.classList.toggle("hi",s.hl.includes(k))});
+  el.querySelectorAll(".cell").forEach((c,j)=>{c.querySelector("output").textContent=s.M[j]||"";c.classList.toggle("hi",s.hl.includes("m"+j))});
+  el.querySelectorAll("[data-b]").forEach(b=>b.classList.toggle("on",s.bus.includes(b.dataset.b)));
+  el.querySelector(".step").textContent=s.txt;el.querySelector(".cnt").textContent=`Step ${i+1} of ${steps.length}`};
+ ctl(el,{next:()=>{if(i<steps.length-1){i++;draw();return true}return false},back:()=>{if(i>0){i--;draw()}},reset:()=>{i=0;draw()}});draw();
+},
+pipe(el){
+ const st=["Fetch","Decode","Execute"];let t=0,mode="pipe";
+ const PL={seq:{rows:["I1","I2","I3","I4"],p:[0,1,2,3].flatMap(n=>[0,1,2].map(k=>[n,n*3+k,k]))},
+  pipe:{rows:["I1","I2","I3","I4"],p:[0,1,2,3].flatMap(n=>[0,1,2].map(k=>[n,n+k,k]))},
+  br:{rows:["I1","I2","I3 (branch)","Next in order (wrong)","Branch target"],p:[...[0,1,2].flatMap(n=>[0,1,2].map(k=>[n,n+k,k])),[3,3,0,1],[3,4,1,1],[4,5,0],[4,6,1],[4,7,2]]}};
+ const MSG={seq:"Each instruction must finish all three stages before the next one starts.",pipe:"While one instruction executes, the next is decoded and another is fetched, so one instruction finishes every tick.",br:"I3 is a branch. The instruction fetched after it is the wrong one; when I3 executes, the pipeline is flushed (crossed out) and fetching restarts at the branch target."};
+ el.innerHTML=`<div class="an"><div class="seg"><button data-m="seq" aria-pressed="false">No pipelining</button><button data-m="pipe" aria-pressed="true">Pipelining</button><button data-m="br" aria-pressed="false">Pipelining with a branch</button></div><div class="scroll"><table class="pg"></table></div><p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next tick</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const max=()=>Math.max(...PL[mode].p.map(p=>p[1]))+1;
+ const draw=()=>{const P=PL[mode],C=max();
+  el.querySelector(".pg").innerHTML=`<thead><tr><th>Instruction</th>${Array.from({length:C},(_,c)=>`<th>${c+1}</th>`).join("")}</tr></thead><tbody>${P.rows.map((r,n)=>`<tr><td>${r}</td>${Array.from({length:C},(_,c)=>{const p=P.p.find(q=>q[0]===n&&q[1]===c);const show=p&&c<=t;const fl=show&&p[3]&&t>=5;return `<td class="${show?"s"+p[2]:""}${fl?" fl":""}">${show?st[p[2]]:""}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+  const done=P.p.filter(p=>p[2]===2&&p[1]<=t).length;
+  el.querySelector(".step").textContent=`Tick ${t+1}: ${done} instruction${done===1?"":"s"} finished. ${MSG[mode]}`;
+  el.querySelector(".cnt").textContent=`Ticks needed: ${C}`};
+ el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;t=0;el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+ ctl(el,{next:()=>{if(t<max()-1){t++;draw();return true}return false},back:()=>{if(t>0){t--;draw()}},reset:()=>{t=0;draw()}});draw();
+},
+gpu(el){
+ const N=64;let t=0;
+ el.innerHTML=`<div class="an"><div class="gp"><div><b>CPU: 4 cores</b><div class="px" data-g="c">${"<i></i>".repeat(N)}</div><p class="small" data-o="c"></p></div><div><b>GPU: 64 cores</b><div class="px" data-g="g">${"<i></i>".repeat(N)}</div><p class="small" data-o="g"></p></div></div><p class="step" aria-live="polite">Job: work out the colour of 64 pixels. Each core can do one pixel per tick.</p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next tick</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const draw=()=>{const c=Math.min(N,t*4),g=t>0?N:0;
+  el.querySelectorAll('[data-g="c"] i').forEach((p,j)=>p.classList.toggle("on",j<c));el.querySelectorAll('[data-g="g"] i').forEach((p,j)=>p.classList.toggle("on",j<g));
+  el.querySelector('[data-o="c"]').textContent=`${c} of ${N} pixels done`;el.querySelector('[data-o="g"]').textContent=`${g} of ${N} pixels done`;
+  el.querySelector(".cnt").textContent=`Tick ${t}`;
+  if(t>=16)el.querySelector(".step").textContent="The CPU needed 16 ticks; the GPU needed 1. Same instruction, lots of data: that is SIMD.";
+  else if(t>=1)el.querySelector(".step").textContent="The GPU ran the same instruction on all 64 pixels at once. The CPU is still working through them 4 at a time.";
+  else el.querySelector(".step").textContent="Job: work out the colour of 64 pixels. Each core can do one pixel per tick."};
+ ctl(el,{next:()=>{if(t<16){t++;draw();return true}return false},back:()=>{if(t>0){t--;draw()}},reset:()=>{t=0;draw()}});draw();
+}};
+function ctl(el,f){let tm=null;const play=el.querySelector('[data-a="play"]');
+ const stop=()=>{clearInterval(tm);tm=null;play.textContent="Play"};
+ el.querySelector(".ctl").addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(!a)return;const k=a.dataset.a;
+  if(k==="play"){if(tm){stop();return}play.textContent="Pause";if(!f.next())f.reset();tm=setInterval(()=>{if(!f.next())stop()},1400);return}
+  stop();f[k]()})}
+const aesc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+Object.assign(ANIM,{
+sched(el){
+ const J=[["P1",5],["P2",3],["P3",1],["P4",2]],Q=2,COL=["#0a5cff","#d98a3d","#2fbf71","#e5484d"];let alg="rr",t=0;
+ const build=()=>{const g=[];if(alg==="fcfs")J.forEach((j,k)=>{for(let x=0;x<j[1];x++)g.push(k)});
+  else if(alg==="sjf")J.map((j,k)=>[j[1],k]).sort((a,b)=>a[0]-b[0]).forEach(([d,k])=>{for(let x=0;x<d;x++)g.push(k)});
+  else{const rem=J.map(j=>j[1]),q=[0,1,2,3];while(q.length){const k=q.shift();const r=Math.min(Q,rem[k]);for(let x=0;x<r;x++)g.push(k);rem[k]-=r;if(rem[k]>0)q.push(k)}}return g};
+ const D={rr:"Round robin, time slice 2: each process gets 2 ticks, then goes to the back of the queue.",fcfs:"First come first served: each process runs to completion in arrival order (P1, P2, P3, P4).",sjf:"Shortest job first: the shortest job runs first (P3, P4, P2, P1)."};
+ el.innerHTML=`<div class="an"><p class="small">Four processes arrive together. Lengths: ${J.map(j=>j[0]+" = "+j[1]).join(", ")} ticks.</p><div class="seg"><button data-m="rr" aria-pressed="true">Round robin</button><button data-m="fcfs" aria-pressed="false">First come first served</button><button data-m="sjf" aria-pressed="false">Shortest job first</button></div><div class="scroll"><div class="gantt"></div></div><p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next tick</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const draw=()=>{const g=build();
+  el.querySelector(".gantt").innerHTML=J.map((j,k)=>`<div class="grow"><b>${j[0]}</b>${g.map((x,c)=>`<i style="${c<t&&x===k?"background:"+COL[k]:""}"></i>`).join("")}</div>`).join("")+`<div class="grow ax"><b></b>${g.map((x,c)=>`<i>${c+1}</i>`).join("")}</div>`;
+  let msg=D[alg];if(t>=g.length){const fin=J.map((j,k)=>g.lastIndexOf(k)+1),wait=fin.map((f,k)=>f-J[k][1]);msg=`Finished. Waiting times: ${J.map((j,k)=>j[0]+" "+wait[k]).join(", ")}. Average wait = ${(wait.reduce((a,b)=>a+b)/4).toFixed(2)} ticks.`}
+  el.querySelector(".step").textContent=msg;el.querySelector(".cnt").textContent=`Tick ${t} of ${g.length}`};
+ el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{alg=b.dataset.m;t=0;el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+ ctl(el,{next:()=>{if(t<11){t++;draw();return true}return false},back:()=>{if(t>0){t--;draw()}},reset:()=>{t=0;draw()}});draw();
+},
+compile(el){
+ const S=[
+ ["Source code","The programmer writes one line of Python. The compiler sees it as a long string of characters.",`<pre>total = total + price * 2   # add VAT</pre>`],
+ ["Lexical analysis: remove comments and spaces","Whitespace and the comment are thrown away; they mean nothing to the processor.",`<pre>total=total+price*2</pre>`],
+ ["Lexical analysis: tokens","The characters are grouped into tokens. Each identifier goes into the symbol table.",`<div class="toks"><span class="tk id">total</span><span class="tk op">=</span><span class="tk id">total</span><span class="tk op">+</span><span class="tk id">price</span><span class="tk op">*</span><span class="tk nm">2</span></div><table class="nt"><thead><tr><th>Symbol table: name</th><th>Type</th><th>Scope</th></tr></thead><tbody><tr><td>total</td><td>real</td><td>global</td></tr><tr><td>price</td><td>real</td><td>global</td></tr></tbody></table>`],
+ ["Syntax analysis","Tokens are checked against the grammar and built into an abstract syntax tree. * is lower in the tree because it happens first. A missing operand here would be a syntax error.",`<pre>        =
+      /   \\
+  total    +
+         /   \\
+     total    *
+            /   \\
+        price    2</pre>`],
+ ["Code generation","Object code is produced by walking the tree. Shown here as assembly-style instructions.",`<pre>LDA price
+MUL #2
+STA temp
+LDA total
+ADD temp
+STA total</pre>`],
+ ["Optimisation","The code is improved: the temporary store is removed and multiply by 2 becomes a faster shift left.",`<pre>LDA price
+LSL #1        ; shift left = multiply by 2
+ADD total
+STA total</pre>`]];
+ let i=0;el.innerHTML=`<div class="an"><h5 class="sh"></h5><div class="cbox"></div><p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next stage</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const draw=()=>{el.querySelector(".sh").textContent=S[i][0];el.querySelector(".cbox").innerHTML=S[i][2];el.querySelector(".step").textContent=S[i][1];el.querySelector(".cnt").textContent=`Stage ${i+1} of ${S.length}`};
+ ctl(el,{next:()=>{if(i<S.length-1){i++;draw();return true}return false},back:()=>{if(i>0){i--;draw()}},reset:()=>{i=0;draw()}});draw();
+},
+lmc(el){
+ const P={add:["Add two numbers","3, 4","      INP\n      STA A\n      INP\n      ADD A\n      OUT\n      HLT\nA     DAT"],
+  big:["Output the larger","7, 12","      INP\n      STA A\n      INP\n      STA B\n      SUB A\n      BRP SHOWB\n      LDA A\n      OUT\n      HLT\nSHOWB LDA B\n      OUT\n      HLT\nA     DAT\nB     DAT"],
+  down:["Count down","3","      INP\n      STA N\nLOOP  LDA N\n      OUT\n      SUB ONE\n      STA N\n      BRP LOOP\n      HLT\nN     DAT\nONE   DAT 1"]};
+ const OPS=["INP","OUT","LDA","STA","ADD","SUB","BRA","BRZ","BRP","HLT","DAT"];
+ let key="add",prog,S;
+ el.innerHTML=`<div class="an"><div class="seg">${Object.keys(P).map(k=>`<button data-m="${k}" aria-pressed="${k===key}">${P[k][0]}</button>`).join("")}</div>
+ <div class="lmc"><div><b class="lab">Program</b><pre class="src"></pre></div><div><b class="lab">Machine</b><div class="regs"><div class="reg"><span>PC</span><output data-r="pc"></output></div><div class="reg"><span>ACC</span><output data-r="acc"></output></div></div>
+ <label class="field" for="lmcin">Inputs (comma separated)</label><input id="lmcin" type="text" inputmode="numeric"><b class="lab" style="margin-top:10px">Output</b><div class="outp"></div><b class="lab" style="margin-top:10px">Memory</b><div class="mem"></div></div></div>
+ <p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Run</button><button data-a="next">Step</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const asm=src=>{const L=src.split("\n").filter(l=>l.trim()).map(l=>{const w=l.trim().split(/\s+/);let lab=null;if(!OPS.includes(w[0].toUpperCase())){lab=w.shift()}return{lab,op:(w[0]||"").toUpperCase(),arg:w[1]||null,text:l}});
+  const sym={};L.forEach((x,k)=>{if(x.lab)sym[x.lab]=k});const mem=L.map(x=>x.op==="DAT"?+(x.arg||0):0);return{L,sym,mem}};
+ const init=()=>{prog=asm(P[key][2]);const ins=el.querySelector("#lmcin").value.split(",").map(s=>s.trim()).filter(s=>s!=="").map(Number);S=[{pc:0,acc:0,mem:prog.mem.slice(),out:[],inp:ins.slice(),msg:"Ready. Press Step to run one instruction.",done:false}]};
+ const step=()=>{const s=S[S.length-1];if(s.done)return false;const n={...s,mem:s.mem.slice(),out:s.out.slice(),inp:s.inp.slice()};const x=prog.L[n.pc];if(!x||x.op==="DAT"){n.done=true;n.msg="Ran into data: the program should have stopped with HLT.";S.push(n);return true}
+  const a=x.arg!=null?(x.arg in prog.sym?prog.sym[x.arg]:+x.arg):null;const at=n.pc;n.pc++;
+  switch(x.op){case"INP":if(!n.inp.length){n.done=true;n.msg="INP needs a value but there are no inputs left. Add more inputs and reset.";n.pc=at;break}n.acc=n.inp.shift();n.msg=`INP: ${n.acc} is input into the accumulator.`;break;
+  case"OUT":n.out.push(n.acc);n.msg=`OUT: the accumulator (${n.acc}) is output.`;break;
+  case"LDA":n.acc=n.mem[a];n.msg=`LDA ${x.arg}: load the value at address ${a} (${n.acc}) into the accumulator.`;break;
+  case"STA":n.mem[a]=n.acc;n.msg=`STA ${x.arg}: store the accumulator (${n.acc}) at address ${a}.`;break;
+  case"ADD":n.acc+=n.mem[a];n.msg=`ADD ${x.arg}: add ${n.mem[a]}; the accumulator is now ${n.acc}.`;break;
+  case"SUB":n.acc-=n.mem[a];n.msg=`SUB ${x.arg}: subtract ${n.mem[a]}; the accumulator is now ${n.acc}.`;break;
+  case"BRA":n.pc=a;n.msg=`BRA ${x.arg}: always branch, so the PC is set to ${a}.`;break;
+  case"BRZ":if(n.acc===0){n.pc=a;n.msg=`BRZ ${x.arg}: the accumulator is 0, so branch to ${a}.`}else n.msg=`BRZ ${x.arg}: the accumulator is ${n.acc}, not 0, so carry on.`;break;
+  case"BRP":if(n.acc>=0){n.pc=a;n.msg=`BRP ${x.arg}: the accumulator (${n.acc}) is zero or positive, so branch to ${a}.`}else n.msg=`BRP ${x.arg}: the accumulator (${n.acc}) is negative, so carry on.`;break;
+  case"HLT":n.done=true;n.pc=at;n.msg="HLT: the program stops.";break}
+  S.push(n);return true};
+ const draw=()=>{const s=S[S.length-1];el.querySelector(".src").innerHTML=prog.L.map((x,k)=>`<span class="${k===s.pc&&!s.done?"cur":""}">${String(k).padStart(2," ")}  ${aesc(x.text)}</span>`).join("\n");
+  el.querySelector('[data-r="pc"]').textContent=s.pc;el.querySelector('[data-r="acc"]').textContent=s.acc;el.querySelector(".outp").textContent=s.out.length?s.out.join(", "):"–";
+  el.querySelector(".mem").innerHTML=prog.L.map((x,k)=>x.op==="DAT"?`<div class="cell"><span>${k} ${aesc(x.lab||"")}</span><output>${s.mem[k]}</output></div>`:"").join("");
+  el.querySelector(".step").textContent=s.msg;el.querySelector(".cnt").textContent=`Steps: ${S.length-1}`};
+ const load=()=>{el.querySelector("#lmcin").value=P[key][1];init();draw()};
+ el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{key=b.dataset.m;el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));load()}));
+ el.querySelector("#lmcin").addEventListener("change",()=>{init();draw()});
+ ctl(el,{next:()=>{const r=step();draw();return r&&!S[S.length-1].done},back:()=>{if(S.length>1){S.pop();draw()}},reset:()=>{init();draw()}});load();
+}});
+Object.assign(ANIM,{
+rle(el){
+ el.innerHTML=`<div class="an"><label class="field" for="rlein">Data to compress (letters, e.g. pixel colours W and B)</label><input id="rlein" type="text" value="WWWWWWBBBWWWWWWWWBBBBBBBBW" autocomplete="off"><div class="seg" style="margin-top:10px"><button data-p="WWWWWWBBBWWWWWWWWBBBBBBBBW">Long runs</button><button data-p="WBWBWBWBWBWB">Alternating</button><button data-p="AAAAAAAAAAAAAAAAAAAA">One colour</button></div><div class="rlebox"></div><p class="step" aria-live="polite"></p></div>`;
+ const inp=el.querySelector("#rlein");
+ const draw=()=>{const s=inp.value.replace(/\s/g,"").slice(0,60);const runs=[];for(const c of s){if(runs.length&&runs[runs.length-1][0]===c)runs[runs.length-1][1]++;else runs.push([c,1])}
+  const enc=runs.map(r=>r[1]+r[0]).join(" ");const before=s.length,after=runs.length*2;
+  el.querySelector(".rlebox").innerHTML=`<div class="runs">${runs.map(r=>`<span class="run"><span class="sq">${aesc(r[0]).repeat(Math.min(r[1],20))}</span><b>${r[1]}${aesc(r[0])}</b></span>`).join("")}</div><pre>${aesc(enc)||"–"}</pre>`;
+  el.querySelector(".step").textContent=before?`${before} values became ${runs.length} pairs (${after} values stored). ${after<before?`That saves ${Math.round((1-after/before)*100)}%.`:"That is no smaller, or even bigger: RLE only helps when there are long runs."}`:"Type some data."};
+ inp.addEventListener("input",draw);el.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{inp.value=b.dataset.p;draw()}));draw();
+},
+keys(el){
+ const S={sym:[["Alice and Bob need the same secret key","Key","Before anything else, the one key must be shared. If it is intercepted on the way, every message can be read. This is the key exchange problem."],
+  ["Alice encrypts with the shared key","Ciphertext","The message becomes ciphertext."],["The ciphertext travels over the network","Ciphertext","Anyone intercepting it sees only scrambled data, unless they also stole the key."],["Bob decrypts with the same key","Plain text","Fast and simple, but only safe if the key was shared safely."]],
+  asym:[["Bob publishes his public key","Public key","Anyone can have Bob's public key. His private key never leaves him."],["Alice encrypts with Bob's PUBLIC key","Ciphertext","Once encrypted with the public key, only the matching private key can decrypt it."],["The ciphertext travels over the network","Ciphertext","An eavesdropper with the public key still cannot decrypt it."],["Bob decrypts with his PRIVATE key","Plain text","No secret key ever had to be sent, solving the key exchange problem."]]};
+ let m="sym",i=0;
+ el.innerHTML=`<div class="an"><div class="seg"><button data-m="sym" aria-pressed="true">Symmetric</button><button data-m="asym" aria-pressed="false">Asymmetric</button></div><div class="route"><div class="who">Alice</div><div class="wire"><span class="tok"></span></div><div class="who">Bob</div></div><h5 class="sh"></h5><p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next step</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const draw=()=>{const s=S[m][i];el.querySelector(".sh").textContent=s[0];el.querySelector(".step").textContent=s[2];const t=el.querySelector(".tok");t.textContent=s[1];t.style.left=[5,5,45,85][i]+"%";el.querySelector(".cnt").textContent=`Step ${i+1} of 4`};
+ el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{m=b.dataset.m;i=0;el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+ ctl(el,{next:()=>{if(i<3){i++;draw();return true}return false},back:()=>{if(i>0){i--;draw()}},reset:()=>{i=0;draw()}});draw();
+},
+packets(el){
+ const W=["HEL","LO ","WOR","LD!"],R=[[0,1,3,5],[0,2,4,5],[0,1,4,5],[0,2,3,5]],N=[[6,50],[30,18],[30,82],[64,18],[64,82],[92,50]],D=[3,2,4,3];
+ let t=0,mode="packet";
+ el.innerHTML=`<div class="an"><div class="seg"><button data-m="packet" aria-pressed="true">Packet switching</button><button data-m="circuit" aria-pressed="false">Circuit switching</button></div><div class="net"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>${N.map((n,k)=>`<div class="node" style="left:${n[0]}%;top:${n[1]}%">${k===0?"Sender":k===5?"Receiver":"R"+k}</div>`).join("")}<div class="pks"></div></div><div class="recv"></div><p class="step" aria-live="polite"></p><div class="ctl"><button data-a="back">Back</button><button data-a="play">Play</button><button data-a="next">Next tick</button><button data-a="reset">Reset</button><span class="cnt"></span></div></div>`;
+ const E=[[0,1],[0,2],[1,3],[1,4],[2,3],[2,4],[3,5],[4,5]];
+ el.querySelector("svg").innerHTML=E.map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="currentColor" stroke-width=".6" vector-effect="non-scaling-stroke" opacity=".35"/>`).join("");
+ const pos=(k)=>{if(mode==="circuit"){const st=t-k;const r=[0,1,3,5];const h=Math.max(0,Math.min(3,st));return st<0?null:N[r[h]]}
+  const st=t-(k===0?0:k===1?0:1);const hop=Math.floor(st/ (D[k]/3)) ;const r=R[k];const h=Math.max(0,Math.min(3,Math.floor(st*3/D[k])));return st<0?null:N[r[h]]};
+ const arrived=(k)=>{const p=pos(k);return p&&p===N[5]};
+ const draw=()=>{const ord=[0,1,2,3].filter(arrived).sort((a,b)=>(mode==="packet"?(D[a]+(a>1)):a)-(mode==="packet"?(D[b]+(b>1)):b));
+  el.querySelector(".pks").innerHTML=W.map((w,k)=>{const p=pos(k);return p&&!arrived(k)?`<span class="pk" style="left:${p[0]}%;top:${p[1]}%">${k+1}</span>`:""}).join("");
+  if(mode==="circuit")el.querySelectorAll("svg line").forEach((l,j)=>l.setAttribute("opacity",[0,2,6].includes(j)?"1":".2"));else el.querySelectorAll("svg line").forEach(l=>l.setAttribute("opacity",".35"));
+  el.querySelector(".recv").innerHTML=`<b>Received:</b> ${ord.map(k=>`<span class="pk in">${k+1}: ${aesc(W[k])}</span>`).join("")||"nothing yet"}`;
+  const all=ord.length===4;
+  el.querySelector(".step").textContent=mode==="packet"?(all?`All packets arrived, in the order ${ord.map(k=>k+1).join(", ")}. The receiver uses the sequence numbers in each header to reassemble "HELLO WORLD!".`:"The message is split into 4 numbered packets. Each router sends each packet on whichever route looks best right now, so they take different paths."):(all?"Every piece arrived in order along the one reserved path (highlighted). That path was blocked for everyone else the whole time.":"A dedicated circuit is set up first (highlighted). All data follows the same path in order.");
+  el.querySelector(".cnt").textContent=`Tick ${t}`};
+ el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;t=0;el.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+ ctl(el,{next:()=>{if([0,1,2,3].every(arrived))return false;t++;draw();return true},back:()=>{if(t>0){t--;draw()}},reset:()=>{t=0;draw()}});draw();
+}});
+Object.assign(ANIM,{
+binary(el){
+ let b=[0,1,1,0,1,1,0,0],m="u";
+ el.innerHTML=`<div class="an"><div class="seg"><button data-m="u" aria-pressed="true">Unsigned</button><button data-m="s" aria-pressed="false">Sign and magnitude</button><button data-m="t" aria-pressed="false">Two's complement</button></div><div class="bits"></div><div class="bres"></div><div class="ctl"><button data-x="neg">Negate (two's complement)</button><button data-x="shl">Shift left</button><button data-x="shr">Shift right</button><button data-x="clr">Clear</button></div><p class="step" aria-live="polite"></p></div>`;
+ const PV={u:[128,64,32,16,8,4,2,1],s:["±",64,32,16,8,4,2,1],t:[-128,64,32,16,8,4,2,1]};
+ const val=()=>{const n=b.reduce((a,x,i)=>a+x*[128,64,32,16,8,4,2,1][i],0);if(m==="u")return n;if(m==="t")return n>=128?n-256:n;const mag=n&127;return b[0]?-mag:mag};
+ let msg="Click a bit to flip it.";
+ const draw=()=>{el.querySelector(".bits").innerHTML=b.map((x,i)=>`<button class="bit${x?" on":""}" data-i="${i}" aria-label="Bit ${i+1}, value ${x}"><small>${PV[m][i]}</small><b>${x}</b></button>`).join("");
+  const n=b.reduce((a,x,i)=>a+x*[128,64,32,16,8,4,2,1][i],0),hx=n.toString(16).toUpperCase().padStart(2,"0");
+  el.querySelector(".bres").innerHTML=`<div><small>Denary</small><b>${val()}</b></div><div><small>Hexadecimal</small><b>${hx}</b></div><div><small>Working</small><span>${b.map((x,i)=>x?PV[m][i]:null).filter(x=>x!==null).join(" + ")||"0"}</span></div>`;
+  el.querySelector(".step").textContent=msg};
+ el.querySelectorAll("[data-m]").forEach(x=>x.addEventListener("click",()=>{m=x.dataset.m;el.querySelectorAll("[data-m]").forEach(y=>y.setAttribute("aria-pressed",y===x));msg=m==="u"?"Unsigned: 8 bits store 0 to 255.":m==="s"?"Sign and magnitude: the first bit is only a sign. Range −127 to 127, with two zeros.":"Two's complement: the first bit is worth −128. Range −128 to 127.";draw()}));
+ el.addEventListener("click",e=>{const t=e.target.closest(".bit");if(t){b[+t.dataset.i]^=1;msg="Click a bit to flip it.";draw();return}
+  const x=e.target.closest("[data-x]");if(!x)return;const k=x.dataset.x;
+  if(k==="neg"){const n=b.reduce((a,v,i)=>a+v*[128,64,32,16,8,4,2,1][i],0);const r=(256-n)&255;b=[...r.toString(2).padStart(8,"0")].map(Number);m="t";el.querySelectorAll("[data-m]").forEach(y=>y.setAttribute("aria-pressed",y.dataset.m==="t"));msg="Negate: flip every bit, then add 1.";}
+  if(k==="shl"){const lost=b[0];b=[...b.slice(1),0];msg=lost?"Shift left: a 1 fell off the end, so the result is wrong (overflow).":"Shift left: every bit moves one place left, multiplying by 2."}
+  if(k==="shr"){const lost=b[7];b=[0,...b.slice(0,7)];msg=lost?"Shift right: a 1 fell off the end, so the result was rounded down.":"Shift right: every bit moves one place right, dividing by 2."}
+  if(k==="clr"){b=[0,0,0,0,0,0,0,0];msg="Cleared."}draw()});draw();
+},
+stackq(el){
+ let st=[],q=[],n=1;const MAX=6;
+ el.innerHTML=`<div class="an"><div class="sq2"><div><b class="lab">Stack (LIFO)</b><div class="stk"></div><div class="ctl"><button data-x="push">Push</button><button data-x="pop">Pop</button></div></div><div><b class="lab">Queue (FIFO)</b><div class="que"></div><div class="ctl"><button data-x="enq">Enqueue</button><button data-x="deq">Dequeue</button></div></div></div><p class="step" aria-live="polite">Add some items, then remove them. Notice which one comes out first.</p></div>`;
+ const draw=(msg)=>{el.querySelector(".stk").innerHTML=Array.from({length:MAX},(_,i)=>{const k=MAX-1-i;return `<div class="slot${st[k]?" on":""}">${st[k]||""}${k===st.length-1&&st.length?"<em>← top</em>":""}</div>`}).join("");
+  el.querySelector(".que").innerHTML=Array.from({length:MAX},(_,k)=>`<div class="slot${q[k]?" on":""}">${q[k]||""}${k===0&&q.length?"<em>front</em>":""}${k===q.length-1&&q.length?"<em>rear</em>":""}</div>`).join("");
+  if(msg)el.querySelector(".step").textContent=msg};
+ el.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(!x)return;const k=x.dataset.x;const item="Item "+n;
+  if(k==="push"){if(st.length>=MAX)return draw("Overflow: the stack is full, so nothing can be pushed.");st.push(item);n++;draw(`Push: ${item} goes on top. The top pointer moves up.`)}
+  if(k==="pop"){if(!st.length)return draw("Underflow: the stack is empty, so nothing can be popped.");const v=st.pop();draw(`Pop: ${v} comes off the top. It was the last one added.`)}
+  if(k==="enq"){if(q.length>=MAX)return draw("The queue is full.");q.push(item);n++;draw(`Enqueue: ${item} joins at the rear.`)}
+  if(k==="deq"){if(!q.length)return draw("The queue is empty.");const v=q.shift();draw(`Dequeue: ${v} leaves from the front. It was the first one added.`)}});draw();
+},
+bst(el){
+ let root=null,order=[],hi=-1,keys=[50,30,70,20,40,60,80];
+ const ins=(n,v)=>{if(!n)return{v,l:null,r:null};if(v<n.v)n.l=ins(n.l,v);else if(v>n.v)n.r=ins(n.r,v);return n};
+ keys.forEach(k=>root=ins(root,k));
+ el.innerHTML=`<div class="an"><div class="ctl" style="margin-bottom:10px"><label class="sr" for="bstv">Number to add</label><input id="bstv" type="number" inputmode="numeric" placeholder="e.g. 45" style="max-width:8em"><button data-x="add">Add</button><button data-x="reset">Reset tree</button></div><div class="tree"><svg aria-hidden="true"></svg></div><div class="seg"><button data-o="pre">Pre-order</button><button data-o="in">In-order</button><button data-o="post">Post-order</button></div><p class="outp" aria-live="polite"></p><p class="step"></p></div>`;
+ const sv=el.querySelector("svg"),tree=el.querySelector(".tree");let timer=null;
+ const draw=()=>{const W=tree.clientWidth||600,P=[];let d=0;const lay=(n,x0,x1,y)=>{if(!n)return;const x=(x0+x1)/2;P.push({n,x,y});d=Math.max(d,y);lay(n.l,x0,x,y+1);lay(n.r,x,x1,y+1)};lay(root,0,W,0);
+  const H=(d+1)*64+10;tree.style.height=H+"px";sv.setAttribute("viewBox",`0 0 ${W} ${H}`);const Y=y=>y*64+28;
+  const find=n=>P.find(p=>p.n===n);
+  sv.innerHTML=P.map(p=>[p.n.l,p.n.r].filter(Boolean).map(c=>{const q=find(c);return `<line x1="${p.x}" y1="${Y(p.y)}" x2="${q.x}" y2="${Y(q.y)}" stroke="currentColor" opacity=".4"/>`}).join("")).join("")+P.map(p=>{const k=order.indexOf(p.n.v),on=k>-1&&k<=hi;return `<g><circle cx="${p.x}" cy="${Y(p.y)}" r="20" fill="${on?"#d98a3d":"#0f4a35"}"/><text x="${p.x}" y="${Y(p.y)+5}" text-anchor="middle" fill="${on?"#1a0f05":"#fff"}" font-weight="700" font-size="14">${p.n.v}</text></g>`}).join("")};
+ const trav=(n,t,a=[])=>{if(!n)return a;if(t==="pre")a.push(n.v);trav(n.l,t,a);if(t==="in")a.push(n.v);trav(n.r,t,a);if(t==="post")a.push(n.v);return a};
+ const D={pre:"Pre-order: visit the node, then the left subtree, then the right.",in:"In-order: left subtree, node, right subtree. The output is sorted.",post:"Post-order: left subtree, right subtree, then the node."};
+ el.addEventListener("click",e=>{const o=e.target.closest("[data-o]");if(o){clearInterval(timer);order=trav(root,o.dataset.o);hi=-1;el.querySelector(".step").textContent=D[o.dataset.o];el.querySelector(".outp").textContent="";draw();
+   timer=setInterval(()=>{hi++;el.querySelector(".outp").textContent=order.slice(0,hi+1).join(", ");draw();if(hi>=order.length-1)clearInterval(timer)},700);return}
+  const x=e.target.closest("[data-x]");if(!x)return;clearInterval(timer);order=[];hi=-1;
+  if(x.dataset.x==="add"){const v=parseInt(el.querySelector("#bstv").value,10);if(isNaN(v))return;let path=[],n=root;while(n){path.push(n.v);if(v===n.v)break;n=v<n.v?n.l:n.r}root=ins(root,v);el.querySelector(".step").textContent=path.length?`Add ${v}: compare with ${path.join(", then ")}. Smaller goes left, larger goes right.`:`${v} becomes the root.`;el.querySelector("#bstv").value=""}
+  else{root=null;keys.forEach(k=>root=ins(root,k));el.querySelector(".step").textContent="Tree reset."}el.querySelector(".outp").textContent="";draw()});
+ const ro=new ResizeObserver(draw);ro.observe(tree);draw();
+},
+gates(el){
+ const G={AND:[2,(a,b)=>a&b,"A ∧ B"],OR:[2,(a,b)=>a|b,"A ∨ B"],NOT:[1,a=>1-a,"¬A"],XOR:[2,(a,b)=>a^b,"A ⊻ B"],HALF:[2,null,"Half adder"],DM:[2,null,"De Morgan check"]};
+ let g="AND",A=0,B=0;
+ el.innerHTML=`<div class="an"><div class="seg">${Object.keys(G).map(k=>`<button data-g="${k}" aria-pressed="${k===g}">${k==="HALF"?"Half adder":k==="DM"?"De Morgan":k}</button>`).join("")}</div><div class="gsim"><div class="ins"></div><div class="gbox"></div><div class="outs"></div></div><div class="scroll"><table class="nt tt"></table></div><p class="step" aria-live="polite"></p></div>`;
+ const draw=()=>{const one=G[g][0]===1;
+  el.querySelector(".ins").innerHTML=`<button class="sw${A?" on":""}" data-s="A">A = ${A}</button>${one?"":`<button class="sw${B?" on":""}" data-s="B">B = ${B}</button>`}`;
+  let outs,rows,head;
+  if(g==="HALF"){outs=[["Sum (A ⊻ B)",A^B],["Carry (A ∧ B)",A&B]];head=["A","B","Sum","Carry"];rows=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>[a,b,a^b,a&b])}
+  else if(g==="DM"){outs=[["¬(A ∧ B)",1-(A&B)],["¬A ∨ ¬B",(1-A)|(1-B)]];head=["A","B","¬(A ∧ B)","¬A ∨ ¬B"];rows=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>[a,b,1-(a&b),(1-a)|(1-b)])}
+  else{const f=G[g][1];outs=[["Q = "+G[g][2],one?f(A):f(A,B)]];head=one?["A","Q"]:["A","B","Q"];rows=one?[[0,f(0)],[1,f(1)]]:[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>[a,b,f(a,b)])}
+  el.querySelector(".gbox").textContent=g==="HALF"?"XOR + AND":g==="DM"?"Two circuits":g;
+  el.querySelector(".outs").innerHTML=outs.map(o=>`<div class="lamp${o[1]?" on":""}"><i></i>${o[0]} = ${o[1]}</div>`).join("");
+  el.querySelector(".tt").innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr class="${r[0]===A&&(one||r[1]===B)?"cur":""}">${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  el.querySelector(".step").textContent=g==="DM"?"The two outputs always match: that is De Morgan's law. Try every combination.":g==="HALF"?"A half adder adds two bits: 1 + 1 = 10 in binary, so Sum 0, Carry 1.":"Click the inputs to change them."};
+ el.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s){if(s.dataset.s==="A")A^=1;else B^=1;draw();return}
+  const b=e.target.closest("[data-g]");if(b){g=b.dataset.g;el.querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}});draw();
+}});
+Object.assign(ANIM,{
+rsa(el){
+ const PR=[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const inv=(e,f)=>{let [a,b,x0,x1]=[e,f,1n,0n];a=BigInt(a);b=BigInt(b);const m=b;while(b){const q=a/b;[a,b]=[b,a-q*b];[x0,x1]=[x1,x0-q*x1]}return Number(((x0%m)+m)%m)};
+ const pw=(b,e,m)=>{let r=1n;b=BigInt(b)%BigInt(m);e=BigInt(e);m=BigInt(m);while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return Number(r)};
+ const sel=(id,v)=>`<select id="${id}">${PR.map(p=>`<option${p===v?" selected":""}>${p}</option>`).join("")}</select>`;
+ el.innerHTML=`<div class="an"><div class="rsaf"><label>p ${sel("rp",61)}</label><label>q ${sel("rq",53)}</label><label>Message m <input id="rm" type="number" value="65" inputmode="numeric"></label></div><div class="rsao"></div><p class="step" aria-live="polite"></p></div>`;
+ const draw=()=>{const p=+el.querySelector("#rp").value,q=+el.querySelector("#rq").value;let m=parseInt(el.querySelector("#rm").value,10)||0;
+  if(p===q){el.querySelector(".rsao").innerHTML="";el.querySelector(".step").textContent="p and q must be different primes.";return}
+  const n=p*q,f=(p-1)*(q-1);let e=[17,3,5,7,11,13,19,23,65537].find(x=>x<f&&gcd(x,f)===1);const d=inv(e,f);
+  const ok=m>=0&&m<n;const c=ok?pw(m,e,n):0,back=ok?pw(c,d,n):0;
+  el.querySelector(".rsao").innerHTML=`<div class="kv"><span>n = p × q</span><b>${p} × ${q} = ${n}</b></div><div class="kv"><span>φ = (p−1)(q−1)</span><b>${p-1} × ${q-1} = ${f}</b></div><div class="kv"><span>Public key (e, n)</span><b>(${e}, ${n})</b></div><div class="kv"><span>Private key (d, n)</span><b>(${d}, ${n})</b><small>check: ${d} × ${e} mod ${f} = ${(d*e)%f}</small></div>
+  ${ok?`<div class="kv hi2"><span>Encrypt: c = m<sup>e</sup> mod n</span><b>${m}<sup>${e}</sup> mod ${n} = ${c}</b></div><div class="kv hi2"><span>Decrypt: m = c<sup>d</sup> mod n</span><b>${c}<sup>${d}</sup> mod ${n} = ${back}</b></div>`:""}`;
+  el.querySelector(".step").textContent=ok?`The ciphertext ${c} looks nothing like ${m}, yet the private key turns it straight back. To find d from (${e}, ${n}), an attacker must factorise ${n}; easy here, impossible for real 600-digit keys.`:`The message must be a whole number from 0 to ${n-1} (smaller than n).`};
+ el.addEventListener("input",draw);el.addEventListener("change",draw);draw();
+}});
+{
+T.forEach(t=>{const x=X[t.id]||{q:[],ex:[]};t.q=t.q.concat(x.q);t.ex=x.ex});
+const LS="h446rev1";let S={rate:{},quiz:{},exam:{},test:null,name:""};
+try{const o=JSON.parse(localStorage.getItem(LS)||"{}");if(o&&o.rate)S=Object.assign(S,o);else if(o)S.rate=o}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L={1:"r",2:"a",3:"g"},RN={1:"Not yet",2:"Getting there",3:"Confident"};
+const num=id=>id.replace(/-/g,".");
+const secs=document.getElementById("secs"),view=document.getElementById("view");
+function board(cur){
+ secs.innerHTML=Object.keys(SECS).map(s=>`<div class="sec"><h2>${s} ${esc(SECS[s])}</h2><div class="chips">${T.filter(t=>t.sec===s).map(t=>`<button class="chip" data-id="${t.id}" aria-current="${t.id===cur}"><i class="led ${L[S.rate[t.id]]||""}"></i>${num(t.id)} ${esc(t.name)}</button>`).join("")}</div></div>`).join("");
+ const n=T.filter(t=>S.rate[t.id]===3).length;
+ document.getElementById("score").innerHTML=`${n}/${T.length}<small>confident</small>`;
+}
+function quiz(list){return list.map((q,i)=>`<div class="q" data-a="${q[2]}"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="why" hidden>${esc(q[3])}</p></div>`).join("")}
+function exams(t){const m=S.exam[t.id]||{};return t.ex.map((e,i)=>{const [txt,...rest]=e[0].split("\n\n");const code=rest.join("\n\n");return `<div class="ex" data-i="${i}" data-m="${e[1]}"><p><b>${i+1}.</b> ${esc(txt)} <span class="mk">[${e[1]} mark${e[1]>1?"s":""}]</span></p>${code?`<pre>${esc(code)}</pre>`:""}
+ <textarea aria-label="Your answer" rows="${e[3]?6:3}" placeholder="Write your answer, then check it against the mark scheme"></textarea>
+ <button class="btn ghost sm" data-ms>Show mark scheme</button>
+ <div class="ms" hidden><p class="small">Tick each point you made. Maximum ${e[1]}.</p>${e[2].map((p,j)=>`<label><input type="checkbox" data-p="${j}">${esc(p)}</label>`).join("")}${e[3]?`<p class="small">Example answer</p><pre>${esc(e[3])}</pre>`:""}<p class="got">${m[i]!=null?`You scored ${m[i]}/${e[1]}`:""}</p></div></div>`}).join("")}
+function topic(id){
+ const i=T.findIndex(t=>t.id===id),t=T[i],pv=T[i-1],nx=T[i+1];
+ view.innerHTML=`<section class="topic"><div class="crumb">${t.sec} ${esc(SECS[t.sec])}</div><h2>${num(t.id)} ${esc(t.name)}</h2>
+ <ul class="pts">${t.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+ <h3>Key terms <span class="small">(tap to reveal)</span></h3>
+ <div class="terms">${t.terms.map(k=>`<button class="term" aria-pressed="false"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></button>`).join("")}</div>
+ <h3>Exam-style questions</h3><div class="exs">${exams(t)}</div>
+ <div class="nav">${pv?`<button data-go="${pv.id}">← ${esc(pv.name)}</button>`:"<span></span>"}${nx?`<button data-go="${nx.id}">${esc(nx.name)} →</button>`:""}</div></section>
+ <aside class="side"><div class="card"><h3>How confident are you?</h3><div class="rate">${[1,2,3].map(r=>`<button data-r="${r}" aria-pressed="${S.rate[id]===r}"><i class="led ${L[r]}"></i>${RN[r]}</button>`).join("")}</div></div><div id="help"></div>
+ <div class="card"><h3>Quick quiz</h3>${quiz(t.q)}<p class="small" id="qs"></p></div></aside>`;
+ help(t);
+ view.dataset.id=id;board(id);
+}
+function help(t){
+ const h=document.getElementById("help");if(!h)return;const r=S.rate[t.id];
+ if(r!==1&&r!==2){h.innerHTML="";return}
+ const yt="https://www.youtube.com/results?search_query="+encodeURIComponent("Craig n Dave OCR A Level "+num(t.id)+" "+t.name);
+ const cl=CLASS[t.id];
+ h.innerHTML=`<div class="card help"><h3>Get more help</h3><p class="small">${r===1?"Start with a video, then the notes, then try the quiz again.":"Use the topic questions to practise, then rate yourself again."}</p><ul class="links">
+ ${cl?`<li><a href="${esc(cl)}" target="_blank" rel="noopener"><b>Class resources</b><span>Slides and worksheets from your teacher</span></a></li>`:""}
+ <li><a href="${yt}" target="_blank" rel="noopener"><b>Video lessons</b><span>Craig 'n' Dave videos for ${num(t.id)} on YouTube</span></a></li>
+ <li><a href="${PMT+PMTSEC[t.sec]}" target="_blank" rel="noopener"><b>Notes, flashcards and exam questions</b><span>Physics &amp; Maths Tutor, section ${t.sec}: open the ${num(t.id)} files</span></a></li></ul></div>`;
+}
+function summary(){
+ const d=new Date(),ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+ const lines=[`H446 Paper 1 revision results`,`Name: ${S.name||"(not given)"}`,`Date: ${ds}`,`Confident topics: ${T.filter(t=>S.rate[t.id]===3).length}/${T.length}`,""];
+ T.forEach(t=>{const q=S.quiz[t.id],m=S.exam[t.id]||{},ks=Object.keys(m);const em=ks.reduce((a,k)=>a+m[k],0),et=ks.reduce((a,k)=>a+t.ex[k][1],0);
+  lines.push(`${num(t.id)} ${t.name}: ${RN[S.rate[t.id]]||"Not rated"} | quiz ${q?q[0]+"/"+q[1]:"-"} | exam ${ks.length?em+"/"+et:"-"}`)});
+ if(S.test)lines.push("",`Last mixed test: ${S.test[0]}/${S.test[1]} (${S.test[2]})`);
+ return lines.join("\n");
+}
+function results(){
+ board("");
+ view.innerHTML=`<section class="test"><h2 style="font-size:clamp(28px,3.4vw,40px)">My results</h2><p>Your teacher can see how you are doing when you send this summary. Add your name, press Copy, then paste it where your teacher asked (for example the class form or Teams).</p>
+ <label class="field" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" value="${esc(S.name)}">
+ <pre id="sum">${esc(summary())}</pre><div class="picks"><button class="btn" id="copy">Copy my results</button><span class="small" id="cmsg" role="status"></span></div></section>`;
+}
+function content(id){
+ board("");
+ const ids=T.filter(t=>NOTES[t.id]).map(t=>t.id);if(!NOTES[id])id=ids[0];const t=T.find(x=>x.id===id);
+ const k=ids.indexOf(id),pv=ids[k-1],nx=ids[k+1];
+ view.innerHTML=`<nav class="cnav" aria-label="Content">${Object.keys(SECS).map(s=>`<div><b>${s} ${esc(SECS[s])}</b>${T.filter(x=>x.sec===s).map(x=>NOTES[x.id]?`<a href="#c-${x.id}" aria-current="${x.id===id}">${num(x.id)} ${esc(x.name)}</a>`:`<span>${num(x.id)} ${esc(x.name)} <i>coming soon</i></span>`).join("")}</div>`).join("")}</nav>
+ <article class="notes"><div class="crumb">${t.sec} ${esc(SECS[t.sec])}</div><h2>${num(t.id)} ${esc(t.name)}</h2>${NOTES[id].replace(/<table class="nt">/g,"<div class=\"scroll\"><table class=\"nt\">").replace(/<\/table>/g,"</table></div>").replace(/\[\[anim:(\w+)\]\]/g,'<div class="anim" data-anim="$1"></div>')}${EXT[id]?`<section class="ext"><h4>Extension reading</h4><p class="small">Beyond the specification: you won't be examined on this, but it will deepen your understanding.</p>${EXT[id].replace(/<table class="nt">/g,"<div class=\"scroll\"><table class=\"nt\">").replace(/<\/table>/g,"</table></div>").replace(/\[\[anim:(\w+)\]\]/g,'<div class="anim" data-anim="$1"></div>')}</section>`:""}
+ <div class="nav"><button class="btn" data-go="${id}">Practise this topic</button>${pv?`<a class="nb" href="#c-${pv}">← Previous</a>`:""}${nx?`<a class="nb" href="#c-${nx}">Next →</a>`:""}</div></article>`;
+ view.querySelectorAll("[data-anim]").forEach(el=>{try{ANIM[el.dataset.anim](el)}catch(e){el.textContent=""}});
+}
+let TQ=[];
+function testSetup(){
+ board("");
+ view.innerHTML=`<section class="test"><h2 style="font-size:clamp(28px,3.4vw,40px)">Mixed test</h2><p>Ten random questions from the sections you choose. Topics you get wrong are flagged so you know what to revisit.</p>
+ <div class="picks">${Object.keys(SECS).map(s=>`<label><input type="checkbox" value="${s}" checked>${s} ${esc(SECS[s])}</label>`).join("")}</div>
+ <button class="btn" id="go">Start test</button></section>`;
+}
+function testRun(){
+ const s=[...view.querySelectorAll(".picks input:checked")].map(x=>x.value);if(!s.length)return;
+ const pool=T.filter(t=>s.includes(t.sec)).flatMap(t=>t.q.map(q=>[...q,t.id]));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ TQ=pool.slice(0,10);
+ view.innerHTML=`<section class="test"><h2 style="font-size:clamp(28px,3.4vw,40px)">Mixed test</h2><p class="small">Answer every question, then check your score below.</p>${quiz(TQ)}<div class="card" id="out"><p class="small">0 of ${TQ.length} answered</p></div></section>`;
+}
+function testScore(){
+ const qs=[...view.querySelectorAll(".q")],done=qs.filter(q=>q.dataset.done);
+ const right=done.filter(q=>q.dataset.done==="1").length,out=document.getElementById("out");
+ if(done.length<qs.length){out.innerHTML=`<p class="small">${done.length} of ${qs.length} answered</p>`;return}
+ const d=new Date();S.test=[right,qs.length,`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`];save();
+ const miss=[...new Set(qs.map((q,i)=>q.dataset.done==="0"?TQ[i][4]:null).filter(Boolean))];
+ out.innerHTML=`<h3>Your score</h3><div class="res">${right}/${qs.length}</div>${miss.length?`<p>Revisit:</p><div class="picks">${miss.map(id=>`<button class="btn ghost" data-go="${id}">${num(id)} ${esc(T.find(t=>t.id===id).name)}</button>`).join("")}</div>`:"<p>Full marks. Try another set.</p>"}<button class="btn" id="again">New test</button>`;
+}
+function sect(c){document.getElementById("rev").hidden=c;document.getElementById("conhead").hidden=!c;document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current",(x.dataset.tab==="content")===c?"page":"false"))}
+function route(){const h=location.hash.slice(1);sect(h===""||h==="content"||h.startsWith("c-"));if(h==="revision"){topic(T[0].id);window.scrollTo(0,0);return}if(h===""){content("");window.scrollTo(0,0);return}if(h==="test")testSetup();else if(h==="results")results();else if(h==="content"||h.startsWith("c-"))content(h.slice(2));else{const id=h.replace(/^t-/,"");topic(T.some(t=>t.id===id)?id:T[0].id)}window.scrollTo(0,0)}
+function go(h){if(location.hash==="#"+h)route();else location.hash=h}
+document.addEventListener("input",e=>{if(e.target.id==="nm"){S.name=e.target.value.slice(0,60);save();document.getElementById("sum").textContent=summary()}});
+document.addEventListener("change",e=>{const c=e.target.closest(".ms input");if(!c)return;const ex=c.closest(".ex"),i=+ex.dataset.i,max=+ex.dataset.m,id=view.dataset.id;
+ const n=Math.min(max,ex.querySelectorAll(".ms input:checked").length);(S.exam[id]=S.exam[id]||{})[i]=n;save();ex.querySelector(".got").textContent=`You scored ${n}/${max}`});
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".chip,[data-go]");if(c){go("t-"+(c.dataset.id||c.dataset.go));return}
+ if(e.target.closest("#testBtn")){go("test");return}
+ if(e.target.closest("#resBtn")){go("results");return}
+ 
+ if(e.target.closest("#go")){testRun();return}
+ if(e.target.closest("#again")){testSetup();return}
+ if(e.target.closest("#copy")){const t=summary(),m=document.getElementById("cmsg");
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("sum"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Copy did not work here: the text is selected, so press Ctrl+C (or Cmd+C)."};
+  try{navigator.clipboard.writeText(t).then(()=>{m.textContent="Copied. Now paste it for your teacher."},sel)}catch(x){sel()}return}
+ const ms=e.target.closest("[data-ms]");if(ms){const b=ms.nextElementSibling;b.hidden=!b.hidden;ms.textContent=b.hidden?"Show mark scheme":"Hide mark scheme";return}
+ const k=e.target.closest(".term");if(k){k.setAttribute("aria-pressed",k.getAttribute("aria-pressed")==="true"?"false":"true");return}
+ const o=e.target.closest(".opt");if(o&&!o.disabled){const q=o.closest(".q"),a=+q.dataset.a,j=+o.dataset.j;
+  q.querySelectorAll(".opt").forEach((b,x)=>{b.disabled=true;if(x===a)b.classList.add("ok")});if(j!==a)o.classList.add("no");
+  q.dataset.done=j===a?"1":"0";q.querySelector(".why").hidden=false;
+  if(document.getElementById("out"))testScore();else{const qs=[...view.querySelectorAll(".q")],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length){const r=d.filter(x=>x.dataset.done==="1").length;S.quiz[view.dataset.id]=[r,qs.length];save();document.getElementById("qs").textContent=`You scored ${r} out of ${qs.length}. Saved to your results.`}}return}
+ const r=e.target.closest("[data-r]");if(r){const id=view.dataset.id,v=+r.dataset.r;S.rate[id]=S.rate[id]===v?0:v;save();help(T.find(t=>t.id===id));view.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===S.rate[id]));board(id)}
+});
+window.addEventListener("hashchange",route);route();
+}
+</script></body></html>
