@@ -229,8 +229,12 @@ h5{margin:0}
 @media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media(max-width:600px){.secs{grid-template-columns:minmax(0,1fr)}.sec .chips{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
 @media(prefers-reduced-motion:no-preference){.led{transition:background .3s,box-shadow .3s}}
+.mini{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;width:100%;min-height:46px;padding:6px max(5vw,16px);border:0;border-top:1px solid rgba(255,255,255,.14);background:var(--pcb);color:#fff;font:600 15px Inter,sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.28);cursor:pointer}
+.mini[hidden]{display:none}.mini span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.mini b{font:800 20px Archivo,sans-serif}.mini .mt{color:var(--cu);font-size:14px}
+.mini em{font-style:normal}
+@media(max-width:480px){.mini{gap:4px 14px;font-size:14px;flex-wrap:nowrap}.mini em{display:none}.mini b{font-size:18px}.mini .mt{text-transform:capitalize}}
 </style></head><body>
-<nav class="site"><div class="wrap"><a class="brand" href="#content">Theory Paper 1 Content</a><div class="tabs"><a href="#content" data-tab="content">Content</a><a href="#revision" data-tab="revision">Revision</a></div></div></nav>
+<nav class="site"><div class="wrap"><a class="brand" href="#content">Theory Paper 1 Content</a><div class="tabs"><a href="#content" data-tab="content">Content</a><a href="#revision" data-tab="revision">Revision</a></div></div><button class="mini" id="mini" type="button" hidden aria-label="Show the topic board"></button></nav>
 <header class="band board" id="rev"><div class="wrap">
 <div class="top"><div><h1>H446 Paper 1 revision</h1><p>Every Component 01 topic: key points, key terms, a quiz, exam-style questions with mark schemes, and a light for how confident you feel. Pick a chip to start, and send your teacher your results from My results.</p></div>
 <div class="meter"><div class="score" id="score">0/16<small>confident</small></div><button class="btn" id="testBtn">Mixed test</button><button class="btn ghost" id="resBtn">My results</button></div></div>
@@ -1395,10 +1399,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const L={1:"r",2:"a",3:"g"},RN={1:"Not yet",2:"Getting there",3:"Confident"};
 const num=id=>id.replace(/-/g,".");
 const secs=document.getElementById("secs"),view=document.getElementById("view");
+const mini=document.getElementById("mini"),revH=document.getElementById("rev"),navB=document.querySelector(".site");
+function miniUp(){const sc=document.getElementById("score");mini.hidden=revH.hidden||sc.getBoundingClientRect().bottom>navB.getBoundingClientRect().bottom}
+let miniQ=0;window.addEventListener("scroll",()=>{if(!miniQ){miniQ=1;requestAnimationFrame(()=>{miniQ=0;miniUp()})}},{passive:true});window.addEventListener("resize",miniUp);
+mini.addEventListener("click",()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 function board(cur){
  secs.innerHTML=Object.keys(SECS).map(s=>`<div class="sec"><h2>${s} ${esc(SECS[s])}</h2><div class="chips">${T.filter(t=>t.sec===s).map(t=>`<button class="chip" data-id="${t.id}" aria-current="${t.id===cur}"><i class="led ${L[S.rate[t.id]]||""}"></i>${num(t.id)} ${esc(t.name)}</button>`).join("")}</div></div>`).join("");
  const n=T.filter(t=>S.rate[t.id]===3).length;
  document.getElementById("score").innerHTML=`${n}/${T.length}<small>confident</small>`;
+ const cnt=v=>T.filter(t=>S.rate[t.id]===v).length;
+ mini.innerHTML=`<span><i class="led g"></i><b>${n}/${T.length}</b> confident</span><span><i class="led a"></i>${cnt(2)}<em> getting there</em></span><span><i class="led r"></i>${cnt(1)}<em> not yet</em></span><span class="mt"><em>Topic </em>board &uarr;</span>`;miniUp();
 }
 function quiz(list){return list.map((q,i)=>`<div class="q" data-a="${q[2]}"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><p class="why" hidden>${esc(q[3])}</p></div>`).join("")}
 function exams(t){const m=S.exam[t.id]||{};return t.ex.map((e,i)=>{const [txt,...rest]=e[0].split("\n\n");const code=rest.join("\n\n");return `<div class="ex" data-i="${i}" data-m="${e[1]}"><p><b>${i+1}.</b> ${esc(txt)} <span class="mk">[${e[1]} mark${e[1]>1?"s":""}]</span></p>${code?`<pre>${esc(code)}</pre>`:""}
@@ -1497,6 +1507,6 @@ document.addEventListener("click",e=>{
   if(document.getElementById("out"))testScore();else{const qs=[...view.querySelectorAll(".q")],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length){const r=d.filter(x=>x.dataset.done==="1").length;S.quiz[view.dataset.id]=[r,qs.length];save();document.getElementById("qs").textContent=`You scored ${r} out of ${qs.length}. Saved to your results.`}}return}
  const r=e.target.closest("[data-r]");if(r){const id=view.dataset.id,v=+r.dataset.r;S.rate[id]=S.rate[id]===v?0:v;save();help(T.find(t=>t.id===id));view.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===S.rate[id]));board(id)}
 });
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",()=>{route();miniUp()});route();miniUp();
 }
 </script></body></html>
